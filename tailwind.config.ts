@@ -24,6 +24,7 @@ const config: Config = {
         muted:      "var(--muted)",
         accent:     {
           DEFAULT: "var(--accent)",
+          2:       "var(--accent-2)",
           soft:    "var(--accent-soft)",
           strong:  "var(--accent-strong)",
           fg:      "var(--accent-fg)",
@@ -49,13 +50,38 @@ const config: Config = {
         xl: "var(--r-xl)",
       },
       boxShadow: {
-        sm: "var(--shadow-sm)",
-        md: "var(--shadow-md)",
-        lg: "var(--shadow-lg)",
+        sm:   "var(--shadow-sm)",
+        md:   "var(--shadow-md)",
+        lg:   "var(--shadow-lg)",
+        glow: "var(--accent-glow)",
+      },
+      backgroundImage: {
+        beam: "var(--accent-gradient)",
       },
       fontFamily: {
-        sans: ["Nunito", "ui-rounded", "system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        // Space Grotesk carries titles and numerals; Inter carries prose.
+        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        sans:    ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono:    ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      transitionTimingFunction: {
+        settle: "var(--ease)",
+        travel: "var(--ease-in-out)",
+        spring: "var(--ease-spring)",
+      },
+      keyframes: {
+        rise: {
+          from: { opacity: "0", transform: "translate3d(0,14px,0) scale(0.985)" },
+          to:   { opacity: "1", transform: "none" },
+        },
+        beam: {
+          "0%":   { backgroundPosition: "0% center" },
+          "100%": { backgroundPosition: "200% center" },
+        },
+      },
+      animation: {
+        rise: "rise 520ms var(--ease) backwards",
+        beam: "beam 9s linear infinite",
       },
     },
   },

@@ -8,6 +8,7 @@ import type { SyncLog } from "@/drizzle/schema";
 import { TaskCard } from "./TaskCard";
 import { ClassifyCourseButton } from "./ClassifyCourseButton";
 import { formatDateTime } from "@/lib/format";
+import { CountUp } from "./CountUp";
 import { courseColor } from "@/lib/colors";
 
 type Props = {
@@ -88,7 +89,14 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
       <header className="page-header md:!static md:!backdrop-blur-none md:mb-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="page-title">Tasks</h1>
+            <motion.h1
+              className="page-title"
+              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Tasks<span className="page-title-beam">.</span>
+            </motion.h1>
             {lastSync && (
               <p className="page-subtitle tabular-nums">
                 Synced {formatDateTime(lastSync.startedAt)} · {lastSync.tasksUpserted} items
@@ -123,14 +131,40 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
 
       <div style={{ padding: "0 16px 88px" }} className="md:!p-0">
         {pending.length === 0 && (
-          <div className="card" style={{ padding: "40px 20px", textAlign: "center" }}>
-            <p style={{ fontSize: "15px", fontWeight: 800, color: "var(--foreground)" }}>
+          <motion.div
+            className="card"
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            style={{ padding: "52px 20px", textAlign: "center" }}
+          >
+            {/* A tick that draws itself, then breathes. The empty state is
+                the reward screen — it should feel like one. */}
+            <motion.svg
+              width="46" height="46" viewBox="0 0 24 24" fill="none"
+              stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+              style={{ margin: "0 auto 14px", display: "block" }}
+              animate={{ scale: [1, 1.06, 1] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <motion.circle
+                cx="12" cy="12" r="9.5"
+                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.path
+                d="M7.5 12.4 L10.6 15.5 L16.5 8.8"
+                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                transition={{ duration: 0.45, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </motion.svg>
+            <p className="font-display" style={{ fontSize: "17px", fontWeight: 700, letterSpacing: "-0.03em" }}>
               Nothing pending
             </p>
-            <p style={{ fontSize: "13px", color: "var(--muted)", marginTop: "4px" }}>
+            <p style={{ fontSize: "13px", color: "var(--muted)", marginTop: "5px" }}>
               Everything on your list is done or scheduled.
             </p>
-          </div>
+          </motion.div>
         )}
 
         {/* ── Priority view ── */}
@@ -141,15 +175,22 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
               const key  = `u:${urgency}`;
               const open = !collapsed.has(key);
               return (
-                <motion.section key={urgency} layout style={{ marginBottom: "18px" }}>
+                <motion.section
+                  key={urgency}
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 32 }}
+                  style={{ marginBottom: "18px" }}
+                >
                   <div className="card">
                     <button
                       onClick={() => toggleGroup(key)}
                       className="flex items-center justify-between w-full"
                       style={{
-                        background: `color-mix(in srgb, ${uc} 10%, var(--surface-card))`,
-                        borderBottom: open ? `1px solid color-mix(in srgb, ${uc} 22%, transparent)` : "none",
-                        padding: "11px 14px",
+                        background: `linear-gradient(100deg, color-mix(in srgb, ${uc} 16%, transparent), transparent 70%)`,
+                        borderBottom: open ? `1px solid color-mix(in srgb, ${uc} 20%, transparent)` : "none",
+                        padding: "13px 15px",
                         border: "none",
                         cursor: "pointer",
                       }}
@@ -163,7 +204,7 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                           boxShadow: `0 0 0 3px color-mix(in srgb, ${uc} 20%, transparent)`,
                         }} />
                         <span className="truncate" style={{
-                          fontSize: "12.5px", fontWeight: 800, color: uc, letterSpacing: "-0.01em",
+                          fontSize: "12.5px", fontWeight: 650, color: uc, letterSpacing: "-0.015em",
                         }}>
                           {URGENCY_SECTION[urgency].label}
                         </span>
@@ -205,14 +246,21 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
               const key    = `c:${group.courseCanvasId}`;
               const open   = !collapsed.has(key);
               return (
-                <motion.section key={group.courseCanvasId} layout style={{ marginBottom: "18px" }}>
+                <motion.section
+                  key={group.courseCanvasId}
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 32 }}
+                  style={{ marginBottom: "18px" }}
+                >
                   <div className="card">
                     <div
                       className="flex items-center gap-2.5"
                       style={{
-                        background: `color-mix(in srgb, ${accent} 9%, var(--surface-card))`,
+                        background: `linear-gradient(100deg, color-mix(in srgb, ${accent} 16%, transparent), transparent 70%)`,
                         borderBottom: open ? `1px solid color-mix(in srgb, ${accent} 20%, transparent)` : "none",
-                        padding: "10px 14px",
+                        padding: "12px 15px",
                       }}
                     >
                       <button
@@ -230,8 +278,8 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                       }} />
                       <Link
                         href={`/subjects/${group.courseCanvasId}`}
-                        className="truncate hover:opacity-75 transition-opacity"
-                        style={{ fontSize: "12.5px", fontWeight: 800, color: accent, flex: 1, minWidth: 0 }}
+                        className="truncate font-display hover:opacity-75 transition-opacity"
+                        style={{ fontSize: "13px", fontWeight: 700, color: accent, flex: 1, minWidth: 0, letterSpacing: "-0.02em" }}
                       >
                         {group.courseName}
                       </Link>
@@ -323,22 +371,30 @@ function Stat({
   value: number; label: string; color: string; hint?: string;
 }) {
   return (
-    <div
+    <motion.div
       title={hint}
+      initial={{ opacity: 0, y: 8, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ y: -2, scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 420, damping: 28 }}
       style={{
-        display: "flex", alignItems: "baseline", gap: "5px",
-        padding: "5px 11px",
+        display: "flex", alignItems: "baseline", gap: "6px",
+        padding: "6px 13px",
         borderRadius: "999px",
-        background: "var(--surface-2)",
+        background: "var(--surface-1)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
         border: "1px solid var(--border)",
+        cursor: hint ? "pointer" : "default",
       }}
     >
-      <span className="tabular-nums" style={{ fontSize: "14px", fontWeight: 900, color, lineHeight: 1 }}>
-        {value}
+      <span className="tabular-nums font-display"
+            style={{ fontSize: "15px", fontWeight: 700, color, lineHeight: 1 }}>
+        <CountUp to={value} />
       </span>
-      <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--muted)", lineHeight: 1 }}>
+      <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--muted)", lineHeight: 1 }}>
         {label}
       </span>
-    </div>
+    </motion.div>
   );
 }

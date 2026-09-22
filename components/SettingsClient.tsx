@@ -19,10 +19,19 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
 type Course = { canvasId: string; name: string; code: string | null };
 type LastSync = { startedAt: string; status: string; tasksUpserted: number } | null;
 
+/**
+ * Settings sections arrive one after another rather than all at once.
+ *
+ * The stagger is CSS-only: `.rise` delays itself by its own position among
+ * its siblings (see the `.rise:nth-of-type` rules in globals.css). Keeping
+ * the index out of JS matters here — a render-time counter would drift
+ * between the server and client passes and produce a hydration mismatch on
+ * the style attribute.
+ */
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section style={{ marginBottom: "24px" }}>
-      <p className="section-label" style={{ marginBottom: "8px", paddingLeft: "4px" }}>
+    <section className="rise" style={{ marginBottom: "24px" }}>
+      <p className="section-label" style={{ marginBottom: "9px", paddingLeft: "6px" }}>
         {title}
       </p>
       <div className="card">
@@ -231,7 +240,7 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
       {/* Sticky header */}
       <header className="page-header md:!static md:!backdrop-blur-none md:mb-5">
         <h1 className="page-title">
-          Settings
+          Settings<span className="page-title-beam">.</span>
         </h1>
         {lastSync && (
           <p className="page-subtitle">

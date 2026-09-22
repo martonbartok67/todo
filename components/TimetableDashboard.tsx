@@ -111,7 +111,7 @@ export default function TimetableDashboard({
   return (
     <>
       <header className="page-header md:!static md:!backdrop-blur-none md:mb-5">
-        <h1 className="page-title">Schedule</h1>
+        <h1 className="page-title">Schedule<span className="page-title-beam">.</span></h1>
         <p className="page-subtitle">
           {events.length > 0
             ? `${events.length} session${events.length === 1 ? "" : "s"} over the next 4 weeks`

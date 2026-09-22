@@ -1,41 +1,43 @@
 /**
  * 🎨 Per-course accent colours.
  *
- * Previously duplicated (with drifting values) in TaskDashboard and
- * TimetableDashboard. One palette, one hash, so a subject is the same
- * colour everywhere in the app.
+ * One palette, one hash, so a subject is the same colour everywhere.
  *
- * The palette is deliberately hue-spread rather than a single-hue ramp:
- * subjects need to be told apart at a glance, not ordered.
+ * Retuned for the PRISM language: these sit on a dark, luminous field and
+ * are used as glowing dots and tinted headers, so they are picked at high
+ * chroma and mid lightness. That is the range that survives both a bright
+ * porcelain background and a near-black one without either washing out or
+ * turning into mud. The palette is hue-spread rather than a single-hue
+ * ramp: subjects need to be told apart at a glance, not ordered.
  */
 
 const PALETTE = [
-  "#2C6958", // green
-  "#7A4F83", // plum
-  "#286982", // teal-blue
-  "#B4622F", // burnt orange
-  "#C9991A", // ochre
-  "#C1524A", // clay red
-  "#5A63A6", // indigo
-  "#4E7FA6", // steel blue
-  "#3D7C6F", // sea green
-  "#8A5A6E", // mauve
+  "#6C5CE7", // violet
+  "#00C2CB", // teal
+  "#F0567A", // rose
+  "#F79A2B", // amber
+  "#3D8BFD", // azure
+  "#18B87C", // emerald
+  "#B15BE0", // orchid
+  "#FF6B4A", // coral
+  "#D9B400", // gold
+  "#4ECDC4", // aqua
 ] as const;
 
 /** Subjects whose colour should be stable regardless of their exact title. */
 const BY_KEYWORD: Record<string, string> = {
-  economics:     "#2C6958",
-  mathematics:   "#7A4F83",
-  math:          "#7A4F83",
-  statistics:    "#286982",
-  marketing:     "#3D7C6F",
-  psychology:    "#C9991A",
-  strategy:      "#C1524A",
-  biology:       "#5A63A6",
-  communication: "#4E7FA6",
-  organisational:"#B4622F",
-  organizational:"#B4622F",
-  business:      "#2C6958",
+  economics:     "#18B87C",
+  mathematics:   "#B15BE0",
+  math:          "#B15BE0",
+  statistics:    "#00C2CB",
+  marketing:     "#F0567A",
+  psychology:    "#F79A2B",
+  strategy:      "#FF6B4A",
+  biology:       "#6C5CE7",
+  communication: "#3D8BFD",
+  organisational:"#D9B400",
+  organizational:"#D9B400",
+  business:      "#4ECDC4",
 };
 
 function hashPick(name: string): string {

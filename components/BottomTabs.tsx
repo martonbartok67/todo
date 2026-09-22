@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Tab = { id: string; label: string; href: string; icon: ReactNode };
@@ -12,25 +13,37 @@ const TABS: Tab[] = [
   { id: "settings",  label: "Settings", href: "/settings",  icon: <SettingsIcon /> },
 ];
 
+/**
+ * The mobile tab bar — a floating glass capsule rather than an edge-to-edge
+ * strip, so the aurora reads underneath it and the bar belongs to the app
+ * instead of to the device.
+ *
+ * The active marker is a single shared element (`layoutId="tab-beam"`).
+ * Framer Motion measures its old and new box across renders and springs it
+ * between them, so switching tabs slides one light along the bar rather
+ * than cross-fading five independent pills. That continuity is the whole
+ * point: it tells you where you came from.
+ */
 export function BottomTabs({ active }: { active: string }) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40"
-      style={{
-        background: "color-mix(in srgb, var(--background) 86%, transparent)",
-        backdropFilter: "blur(22px) saturate(1.6)",
-        WebkitBackdropFilter: "blur(22px) saturate(1.6)",
-        borderTop: "1px solid var(--border)",
-        paddingBottom: "env(safe-area-inset-bottom)",
-      }}
+      className="md:hidden fixed inset-x-0 z-40 flex justify-center px-3"
+      style={{ bottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
     >
-      <ul
-        className="flex max-w-2xl mx-auto"
+      <motion.ul
+        initial={{ y: 70, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 320, damping: 30, delay: 0.1 }}
+        className="flex w-full max-w-md"
         style={{
-          paddingLeft:  "max(4px, env(safe-area-inset-left))",
-          paddingRight: "max(4px, env(safe-area-inset-right))",
-          paddingTop:   "6px",
+          background: "var(--glass-tint)",
+          backdropFilter: "blur(26px) saturate(1.8)",
+          WebkitBackdropFilter: "blur(26px) saturate(1.8)",
+          border: "1px solid var(--border)",
+          borderRadius: "999px",
+          boxShadow: "var(--shadow-lg)",
+          padding: "7px 6px",
         }}
       >
         {TABS.map((t) => {
@@ -42,30 +55,45 @@ export function BottomTabs({ active }: { active: string }) {
                 aria-current={isActive ? "page" : undefined}
                 className="relative flex flex-col items-center justify-center gap-[3px] w-full"
                 style={{
-                  color: isActive ? "var(--accent)" : "var(--muted)",
-                  minHeight: "50px",
-                  paddingBottom: "8px",
+                  color: isActive ? "var(--accent-fg)" : "var(--muted)",
+                  minHeight: "46px",
+                  borderRadius: "999px",
                   transition: "color var(--dur) var(--ease)",
                 }}
               >
-                {/* Active pill sits behind the icon rather than under the
-                    label — keeps the target height honest at 44px+. */}
+                {isActive && (
+                  <motion.span
+                    layoutId="tab-beam"
+                    aria-hidden
+                    className="absolute inset-0"
+                    style={{
+                      borderRadius: "999px",
+                      background: "var(--accent-gradient)",
+                      boxShadow: "var(--accent-glow)",
+                    }}
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+
+                {/* The icon lifts slightly when its tab takes over, which
+                    reads as the tab standing up to meet you. */}
+                <motion.span
+                  className="relative w-[20px] h-[20px]"
+                  animate={{ y: isActive ? -1 : 0, scale: isActive ? 1.06 : 1 }}
+                  whileTap={{ scale: 0.86 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 24 }}
+                >
+                  {t.icon}
+                </motion.span>
+
                 <span
-                  aria-hidden
+                  className="relative font-display"
                   style={{
-                    position: "absolute",
-                    top: "-2px",
-                    width: "40px",
-                    height: "26px",
-                    borderRadius: "999px",
-                    background: isActive ? "var(--accent-soft)" : "transparent",
-                    transition: "background var(--dur) var(--ease)",
+                    fontSize: "9.5px",
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    letterSpacing: "0.02em",
                   }}
-                />
-                <span className="relative w-[21px] h-[21px]">{t.icon}</span>
-                <span
-                  className="relative"
-                  style={{ fontSize: "10px", fontWeight: 800, lineHeight: 1, letterSpacing: "0.01em" }}
                 >
                   {t.label}
                 </span>
@@ -73,52 +101,52 @@ export function BottomTabs({ active }: { active: string }) {
             </li>
           );
         })}
-      </ul>
+      </motion.ul>
     </nav>
   );
 }
 
 function TasksIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <rect x="4" y="4" width="16" height="16" rx="5" />
       <path d="M8 12l3 3 5-6" />
     </svg>
   );
 }
 function ReadingsIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" />
-      <path d="M4 17h14" />
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5z" />
+      <path d="M8 3v18" />
     </svg>
   );
 }
 function TimetableIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path d="M8 2v4M16 2v4M3 10h18" />
+      <rect x="3" y="4.5" width="18" height="17" rx="4.5" />
+      <path d="M8 2.5v4M16 2.5v4M3 10.5h18" />
     </svg>
   );
 }
 function ResourcesIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2h8.3A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" />
     </svg>
   );
 }
 function SettingsIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="3" />
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" />
     </svg>
   );
 }

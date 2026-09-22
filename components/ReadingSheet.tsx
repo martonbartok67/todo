@@ -125,7 +125,12 @@ export function ReadingSheet({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           onClick={onClose}
-          className="absolute inset-0 bg-black/40"
+          className="absolute inset-0"
+          style={{
+            background: "rgba(4, 4, 12, 0.5)",
+            backdropFilter: "blur(10px) saturate(0.85)",
+            WebkitBackdropFilter: "blur(10px) saturate(0.85)",
+          }}
           aria-hidden
         />
         {/* Panel */}
@@ -135,12 +140,39 @@ export function ReadingSheet({
           initial={{ x: "100%" }}
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
-          transition={{ type: "tween", duration: 0.2, ease: "easeOut" }}
-          className="absolute right-0 top-0 h-full w-full sm:w-[420px] bg-background border-l border-border shadow-xl flex flex-col"
+          transition={{ type: "spring", stiffness: 340, damping: 38 }}
+          /* Drag right to dismiss: on a phone the close button is at the
+             far top corner, which is the hardest place to reach one-handed.
+             The panel is only draggable rightwards, so an inner horizontal
+             scroll or a stray swipe can never throw it off screen. */
+          drag="x"
+          dragDirectionLock
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={{ left: 0, right: 0.4 }}
+          onDragEnd={(_, info) => {
+            if (info.offset.x > 110 || info.velocity.x > 620) onClose();
+          }}
+          className="absolute right-0 top-0 h-full w-full sm:w-[440px] flex flex-col"
+          style={{
+            background: "var(--glass-tint)",
+            backdropFilter: "blur(30px) saturate(1.8)",
+            WebkitBackdropFilter: "blur(30px) saturate(1.8)",
+            borderLeft: "1px solid var(--border)",
+            boxShadow: "var(--shadow-lg)",
+          }}
         >
+          {/* Grab handle — the only affordance for the drag gesture. */}
+          <span
+            aria-hidden
+            className="sm:hidden absolute left-1.5 top-1/2 -translate-y-1/2"
+            style={{
+              width: "4px", height: "42px", borderRadius: "999px",
+              background: "var(--border-strong)",
+            }}
+          />
           {/* Header */}
           <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-            <h2 className="text-sm font-semibold tracking-tight">
+            <h2 className="font-display text-[15px] font-bold" style={{ letterSpacing: "-0.03em" }}>
               {isEdit ? "Edit reading" : "Add reading"}
             </h2>
             <button

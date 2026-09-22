@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sidebar } from "./Sidebar";
 import { BottomTabs } from "./BottomTabs";
+import { ScrollBeam } from "./ScrollBeam";
 
 export type PageId = "tasks" | "resources" | "readings" | "timetable" | "settings";
 
@@ -15,11 +16,13 @@ export function PageChrome({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className="min-h-screen flex"
-      style={{ background: "var(--background)", color: "var(--foreground)" }}
-    >
-      {/* Desktop sidebar — hidden on mobile */}
+    <div className="min-h-screen flex" style={{ color: "var(--foreground)" }}>
+      {/* A hairline of the beam across the very top, tracking scroll depth.
+          It is the only always-visible progress affordance on mobile, where
+          there is no scrollbar. */}
+      <ScrollBeam />
+
+      {/* Desktop rail — hidden on mobile */}
       <Sidebar active={active} course={course} />
 
       {/* Main column */}
@@ -35,12 +38,13 @@ export function PageChrome({
               <Link
                 href="/"
                 className="tap-target"
-                style={{ fontSize: "12px", fontWeight: 700, color: "var(--muted)", padding: "4px 0" }}
+                style={{ fontSize: "12px", fontWeight: 600, color: "var(--muted)", padding: "4px 0" }}
               >
                 ← Tasks
               </Link>
               <span style={{ fontSize: "12px", color: "var(--border-strong)" }}>/</span>
-              <span style={{ fontSize: "12px", fontWeight: 700 }} className="truncate">
+              <span className="truncate font-display"
+                    style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "-0.02em" }}>
                 {course.name}
               </span>
             </div>
@@ -57,12 +61,13 @@ export function PageChrome({
               applied once, globally, on `body` (app/globals.css) — adding
               it again here would double-inset on a notched phone in
               landscape. Only the bottom inset belongs on this wrapper: it
-              clears the fixed tab bar, which `body` doesn't account for. */}
+              clears the floating tab capsule (56px tall + its 10px gap),
+              which `body` doesn't account for. */}
           <div
             className="md:px-0 md:pt-0 md:pb-0"
             style={{
               paddingTop:    course ? "8px" : "0",
-              paddingBottom: "calc(72px + env(safe-area-inset-bottom))",
+              paddingBottom: "calc(86px + env(safe-area-inset-bottom))",
             }}
           >
             {children}

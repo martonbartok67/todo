@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F2F5F2" },
-    { media: "(prefers-color-scheme: dark)",  color: "#111713" },
+    { media: "(prefers-color-scheme: light)", color: "#F3F4F9" },
+    { media: "(prefers-color-scheme: dark)",  color: "#07070E" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -41,11 +41,33 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      {/* Body uses theme tokens — globals.css applies bg-background text-foreground via @apply */}
       <body className="antialiased">
         <ThemeProvider>
+          {/* The ambient aurora field every surface refracts. Rendered once,
+              outside the route tree, so navigating never restarts it. */}
+          <div className="aurora" aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
+
           {children}
-          <Toaster theme="system" position="bottom-right" richColors />
+
+          <Toaster
+            theme="system"
+            position="top-center"
+            richColors
+            toastOptions={{
+              style: {
+                borderRadius: "var(--r-lg)",
+                border: "1px solid var(--border)",
+                background: "var(--glass-tint)",
+                backdropFilter: "blur(20px) saturate(1.6)",
+                color: "var(--foreground)",
+                boxShadow: "var(--shadow-lg)",
+              },
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>

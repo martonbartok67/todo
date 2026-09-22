@@ -2,96 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ═══════════════════════════════════════════════════════════════════════
-   Design tokens
+   PRISM — the design language
 
-   One source of truth for colour, elevation, radius and motion. Every
-   component reads these, so retuning the product's look happens here and
-   nowhere else. Light and dark are defined as parallel scales rather than
-   one being a filtered version of the other — dark mode gets its own,
-   slightly desaturated accent so it doesn't glare.
+   Three ideas, applied everywhere:
+
+   1. DEPTH OVER BORDERS. Surfaces float on a live aurora field instead of
+      sitting inside boxes. Separation comes from luminance and blur, and a
+      hairline is only ever a highlight, never an outline.
+   2. ONE SIGNAL COLOUR, SPENT CAREFULLY. A violet→cyan beam marks the one
+      thing that matters on a screen (active tab, primary action, progress).
+      Everything else is neutral, so the beam always wins.
+   3. MOTION IS STATE. Nothing fades in decoratively: things move because
+      something changed. Springs for direct manipulation, eased curves for
+      layout, and a single shared timing scale so the app feels like one
+      object rather than a pile of components.
+
+   Dark is the primary theme and is designed first; light is a separate,
+   equally deliberate scale rather than an inversion.
    ═══════════════════════════════════════════════════════════════════════ */
 
 @layer base {
   :root {
-    /* Neutrals — a warm, very slightly green-tinted paper */
-    --background:      #F4F6F3;
-    --background-alt:  #EAEFE9;
-    --foreground:      #16201A;
-    --foreground-soft: #3C4A42;
-    --border:          #DEE5DE;
-    --border-strong:   #C9D4CC;
-    --muted:           #66756C;
+    /* ── Neutrals: cold porcelain ─────────────────────────────────── */
+    --background:      #F3F4F9;
+    --background-alt:  #EAECF5;
+    --foreground:      #0D0F1A;
+    --foreground-soft: #3A3F55;
+    --border:          rgba(16, 20, 45, 0.09);
+    --border-strong:   rgba(16, 20, 45, 0.16);
+    --muted:           #6B7192;
 
-    --surface-1:       #EDF1EC;
-    --surface-2:       #E4EAE4;
-    --surface-3:       #D9E1DA;
-    --surface-card:    #FFFFFF;
+    --surface-1:       rgba(255, 255, 255, 0.55);
+    --surface-2:       rgba(255, 255, 255, 0.78);
+    --surface-3:       rgba(13, 15, 26, 0.05);
+    --surface-card:    rgba(255, 255, 255, 0.72);
 
-    /* Brand */
-    --accent:          #226B54;
-    --accent-soft:     #E3F1EA;
-    --accent-strong:   #185040;
+    /* Glass recipe — surfaces read these rather than restating them. */
+    --glass-blur:      22px;
+    --glass-tint:      rgba(255, 255, 255, 0.72);
+    --glass-edge:      rgba(255, 255, 255, 0.9);
+    --glass-shade:     rgba(16, 20, 45, 0.07);
+
+    /* ── The beam ─────────────────────────────────────────────────── */
+    --accent:          #5B3DF5;
+    --accent-2:        #00B8D9;
+    --accent-soft:     rgba(91, 61, 245, 0.11);
+    --accent-strong:   #4526D6;
     --accent-fg:       #FFFFFF;
-    --accent-gradient: linear-gradient(135deg, #2A7A60 0%, #1C5C49 100%);
+    --accent-gradient: linear-gradient(115deg, #5B3DF5 0%, #7B4BF0 45%, #00B8D9 100%);
+    --accent-glow:     0 8px 28px -8px rgba(91, 61, 245, 0.55);
 
-    /* Urgency ramp — hue-separated so it reads without relying on saturation */
-    --urgency-critical: #C8453C;
-    --urgency-high:     #C9711F;
-    --urgency-medium:   #A8850E;
-    --urgency-low:      #4A6E99;
+    /* Aurora field — three drifting lights behind everything. */
+    /* Light needs far less: on porcelain a 0.4-alpha wash reads as a stain
+       rather than as light, and it eats the contrast of anything above it. */
+    --aurora-1: rgba(91, 61, 245, 0.20);
+    --aurora-2: rgba(0, 184, 217, 0.17);
+    --aurora-3: rgba(255, 92, 140, 0.14);
+    --aurora-opacity: 0.75;
 
-    /* Elevation. Two layers each: a tight contact shadow plus a soft spread. */
-    --shadow-sm: 0 1px 2px rgba(18, 32, 25, 0.05),
-                 0 1px 3px rgba(18, 32, 25, 0.04);
-    --shadow-md: 0 1px 2px rgba(18, 32, 25, 0.05),
-                 0 4px 14px -4px rgba(18, 32, 25, 0.10);
-    --shadow-lg: 0 2px 4px rgba(18, 32, 25, 0.05),
-                 0 12px 32px -8px rgba(18, 32, 25, 0.14);
+    /* ── Urgency: a heat ramp, hue-separated ──────────────────────── */
+    --urgency-critical: #E5194B;
+    --urgency-high:     #F06A1E;
+    --urgency-medium:   #C79400;
+    --urgency-low:      #3D7DF2;
 
-    /* Radius scale */
-    --r-sm: 8px;
-    --r-md: 12px;
-    --r-lg: 18px;
-    --r-xl: 24px;
+    /* ── Elevation: contact shadow + long soft cast ───────────────── */
+    --shadow-sm: 0 1px 2px rgba(13, 15, 40, 0.06),
+                 0 2px 8px -3px rgba(13, 15, 40, 0.08);
+    --shadow-md: 0 1px 2px rgba(13, 15, 40, 0.06),
+                 0 10px 30px -10px rgba(13, 15, 40, 0.18);
+    --shadow-lg: 0 2px 4px rgba(13, 15, 40, 0.06),
+                 0 30px 60px -20px rgba(13, 15, 40, 0.28);
 
-    /* Motion */
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --dur:  180ms;
+    /* ── Geometry: generous, continuous ───────────────────────────── */
+    --r-sm: 10px;
+    --r-md: 15px;
+    --r-lg: 22px;
+    --r-xl: 30px;
+
+    /* ── Motion scale. One vocabulary for the whole app. ──────────── */
+    --ease:       cubic-bezier(0.22, 1, 0.36, 1);   /* settle */
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* travel */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot */
+    --dur:      200ms;   /* the default */
+    --dur-fast: 120ms;   /* taps, hovers */
+    --dur-slow: 380ms;   /* layout, sheets */
   }
 
   .dark {
-    --background:      #0E1411;
-    --background-alt:  #131B17;
-    --foreground:      #EDF3EE;
-    --foreground-soft: #C2CFC7;
-    --border:          #253029;
-    --border-strong:   #33423A;
-    --muted:           #8D9C93;
+    --background:      #07070E;
+    --background-alt:  #0B0C16;
+    --foreground:      #F2F3FA;
+    --foreground-soft: #B8BCD4;
+    --border:          rgba(255, 255, 255, 0.07);
+    --border-strong:   rgba(255, 255, 255, 0.14);
+    --muted:           #878DAD;
 
-    --surface-1:       #1A231E;
-    --surface-2:       #222D27;
-    --surface-3:       #2B3831;
-    --surface-card:    #161E1A;
+    --surface-1:       rgba(255, 255, 255, 0.04);
+    --surface-2:       rgba(255, 255, 255, 0.07);
+    --surface-3:       rgba(255, 255, 255, 0.11);
+    --surface-card:    rgba(19, 20, 36, 0.66);
 
-    --accent:          #58C79E;
-    --accent-soft:     #17352B;
-    --accent-strong:   #7BD9B6;
-    --accent-fg:       #0B120F;
-    --accent-gradient: linear-gradient(135deg, #58C79E 0%, #35A882 100%);
+    --glass-blur:      26px;
+    --glass-tint:      rgba(19, 20, 36, 0.66);
+    --glass-edge:      rgba(255, 255, 255, 0.14);
+    --glass-shade:     rgba(0, 0, 0, 0.5);
 
-    --urgency-critical: #F0776C;
-    --urgency-high:     #E9A051;
-    --urgency-medium:   #D7BA43;
-    --urgency-low:      #7FA6D1;
+    --accent:          #8B7BFF;
+    --accent-2:        #34E0E8;
+    --accent-soft:     rgba(139, 123, 255, 0.16);
+    --accent-strong:   #A899FF;
+    --accent-fg:       #070711;
+    --accent-gradient: linear-gradient(115deg, #8B7BFF 0%, #A07BFF 45%, #34E0E8 100%);
+    --accent-glow:     0 8px 32px -8px rgba(139, 123, 255, 0.5);
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
-    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.36),
-                 0 8px 20px -6px rgba(0, 0, 0, 0.50);
-    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.40),
-                 0 20px 44px -12px rgba(0, 0, 0, 0.62);
+    --aurora-1: rgba(120, 90, 255, 0.62);
+    --aurora-2: rgba(0, 200, 235, 0.40);
+    --aurora-3: rgba(255, 70, 130, 0.34);
+    --aurora-opacity: 1;
+
+    --urgency-critical: #FF5C79;
+    --urgency-high:     #FF9A4D;
+    --urgency-medium:   #E8C34A;
+    --urgency-low:      #6FA8FF;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45),
+                 0 14px 34px -12px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.5),
+                 0 36px 70px -22px rgba(0, 0, 0, 0.85);
   }
 }
 
@@ -105,203 +147,452 @@ html {
 }
 
 html, body {
-  transition-property: background-color, border-color;
-  transition-duration: var(--dur);
-  transition-timing-function: ease;
+  transition-property: background-color, color;
+  transition-duration: var(--dur-slow);
+  transition-timing-function: var(--ease);
 }
 
 body {
-  background-color: var(--background);
+  /* Deliberately transparent. The page background lives on <html> (it is
+     what propagates to the canvas), which leaves the aurora — a z-index:-1
+     child of body — painting above the canvas and below all content. Give
+     body its own background colour and it covers the field entirely: in
+     CSS painting order a block-level descendant's background comes after
+     negative-z-index children. */
+  background-color: transparent;
   color: var(--foreground);
-  font-family: 'Nunito', ui-rounded, system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.011em;
+  font-feature-settings: "kern" 1, "liga" 1, "cv11" 1, "ss01" 1;
   overscroll-behavior-y: contain;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
 
-/* ── Component layer ──────────────────────────────────────────────────
-   Small, composable classes so components stop carrying 20-line inline
-   style objects for what is really one shared visual idea.
+/* ── The aurora field ────────────────────────────────────────────────
+   A fixed, non-interactive layer of three slow-drifting lights, painted
+   once behind the whole app. It never re-renders with React, transforms
+   only (so it stays on the compositor), and gives every translucent
+   surface above it something to refract. This is the single biggest
+   reason the UI reads as depth rather than as stacked rectangles.
    ─────────────────────────────────────────────────────────────────── */
 
+.aurora {
+  position: fixed;
+  inset: -25vmax;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--aurora-opacity);
+  overflow: hidden;
+  contain: strict;
+}
+
+.aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.aurora span:nth-child(1) {
+  width: 52vmax; height: 52vmax;
+  top: 2%; left: -6%;
+  background: var(--aurora-1);
+  animation: drift-a 26s var(--ease-in-out) infinite;
+}
+.aurora span:nth-child(2) {
+  width: 44vmax; height: 44vmax;
+  top: 32%; right: -8%;
+  background: var(--aurora-2);
+  animation: drift-b 32s var(--ease-in-out) infinite;
+}
+.aurora span:nth-child(3) {
+  width: 38vmax; height: 38vmax;
+  bottom: -6%; left: 24%;
+  background: var(--aurora-3);
+  animation: drift-c 38s var(--ease-in-out) infinite;
+}
+
+/* A fine grain over the whole field. Kills the banding that large,
+   heavily-blurred gradients show on 8-bit panels. */
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(8vmax, 6vmax, 0) scale(1.14); }
+  66%      { transform: translate3d(-5vmax, 10vmax, 0) scale(0.92); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40%      { transform: translate3d(-10vmax, -7vmax, 0) scale(1.2); }
+  75%      { transform: translate3d(4vmax, 8vmax, 0) scale(0.95); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50%      { transform: translate3d(9vmax, -9vmax, 0) scale(0.88); }
+}
+
+/* ── Component layer ─────────────────────────────────────────────── */
+
 @layer components {
-  /* The standard content container: a raised, hairline-bordered panel. */
+
+  /* The universal surface: glass over the aurora, lit along its top edge. */
   .card {
-    background: var(--surface-card);
+    position: relative;
+    background: var(--glass-tint);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
     border: 1px solid var(--border);
     border-radius: var(--r-lg);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
 
-  .card-raised {
-    box-shadow: var(--shadow-md);
+  /* The lit edge. A 1px gradient that fades left-to-right, which is what
+     makes a flat rectangle read as a bevelled pane. */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--glass-edge) 22%,
+      var(--glass-edge) 78%,
+      transparent
+    );
+    pointer-events: none;
   }
 
-  /* Small uppercase label above a group of content. */
+  .card-raised { box-shadow: var(--shadow-md); }
+
+  /* Micro-label. Tracked out wide so it reads as a rule, not as text. */
   .section-label {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  /* Count / status pill. Tint comes from `color` via color-mix. */
+  /* Status pill. Tint derives from `color`, so one class covers every hue. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
-    line-height: 1.45;
+    font-weight: 700;
+    line-height: 1.5;
     white-space: nowrap;
-    background: color-mix(in srgb, currentColor 13%, transparent);
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+    transition: transform var(--dur-fast) var(--ease-spring);
   }
-
   .chip-outline {
     background: transparent;
-    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent);
   }
 
-  /* Buttons */
+  /* ── Buttons ──────────────────────────────────────────────────────
+     Press is a spring-scale, not an opacity change: the control should
+     feel like it takes the force of the tap. */
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    min-height: 38px;
-    padding: 0 16px;
-    border-radius: var(--r-md);
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
     border: 1px solid transparent;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 650;
+    letter-spacing: -0.005em;
     cursor: pointer;
-    transition: transform var(--dur) var(--ease),
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform var(--dur-fast) var(--ease-spring),
                 box-shadow var(--dur) var(--ease),
                 background var(--dur) var(--ease),
                 opacity var(--dur) var(--ease);
   }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn:not(:disabled):active { transform: scale(0.975); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn:not(:disabled):active { transform: scale(0.955); }
 
   .btn-primary {
     background: var(--accent-gradient);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
     color: var(--accent-fg);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--accent-glow);
+    transition: transform var(--dur-fast) var(--ease-spring),
+                background-position var(--dur-slow) var(--ease),
+                box-shadow var(--dur) var(--ease);
   }
-  .btn-primary:not(:disabled):hover { box-shadow: var(--shadow-md); }
+  /* The beam slides across the button on hover — the gradient moves, no
+     extra element and no repaint of anything underneath. */
+  .btn-primary:not(:disabled):hover {
+    background-position: 100% 50%;
+    box-shadow: var(--accent-glow), var(--shadow-md);
+  }
 
-  .btn-ghost {
-    background: var(--surface-1);
-    color: var(--foreground-soft);
+  /* A disabled gradient button is the worst case for contrast: in dark
+     mode `--accent-fg` is near-black, and dimming the violet underneath it
+     leaves unreadable text on a muddy fill. Disabled drops the gradient
+     entirely and states itself in muted-on-surface instead. */
+  .btn-primary:disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+    box-shadow: none;
+    opacity: 1;
     border-color: var(--border);
   }
-  .btn-ghost:not(:disabled):hover { background: var(--surface-2); }
 
-  .btn-danger {
-    background: transparent;
-    color: var(--urgency-critical);
-    border-color: color-mix(in srgb, var(--urgency-critical) 35%, transparent);
+  /* Specular sweep on press. */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 520ms var(--ease-in-out);
+  }
+  .btn-primary:not(:disabled):hover::after { transform: translateX(120%); }
+
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--foreground-soft);
+    border-color: var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .btn-ghost:not(:disabled):hover {
+    background: var(--surface-3);
+    color: var(--foreground);
   }
 
-  /* Form fields */
+  .btn-danger {
+    background: color-mix(in srgb, var(--urgency-critical) 12%, transparent);
+    color: var(--urgency-critical);
+    border-color: color-mix(in srgb, var(--urgency-critical) 30%, transparent);
+  }
+  .btn-danger:not(:disabled):hover {
+    background: color-mix(in srgb, var(--urgency-critical) 20%, transparent);
+  }
+
+  /* ── Fields ───────────────────────────────────────────────────── */
   .field {
     width: 100%;
     background: var(--surface-1);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    padding: 11px 13px;
+    padding: 12px 14px;
     color: var(--foreground);
     outline: none;
     transition: border-color var(--dur) var(--ease),
-                box-shadow var(--dur) var(--ease);
+                box-shadow var(--dur) var(--ease),
+                background var(--dur) var(--ease);
   }
   .field::placeholder { color: var(--muted); }
   .field:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    background: var(--surface-2);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 0 0 4px var(--accent-soft), var(--accent-glow);
   }
 
-  /* Sticky page header with a blurred, fading backdrop. */
+  /* ── Page header ──────────────────────────────────────────────────
+     Sticky glass that only starts blurring once content is behind it. */
   .page-header {
     position: sticky;
     top: 0;
     z-index: 30;
-    padding: calc(env(safe-area-inset-top) + 18px) 16px 14px;
+    padding: calc(env(safe-area-inset-top) + 22px) 16px 16px;
     background: linear-gradient(
       to bottom,
-      var(--background) 55%,
-      color-mix(in srgb, var(--background) 72%, transparent) 100%
+      color-mix(in srgb, var(--background) 92%, transparent) 40%,
+      transparent 100%
     );
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  }
+
+  /* Display type: tight, optical, with the beam running through it. */
+  /* On desktop the header is a static block inside the column, so its
+     mobile scrim would paint as a hard-edged dark panel over the aurora.
+     There is nothing scrolling under it there — drop it. */
+  @media (min-width: 768px) {
+    .page-header {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding-top: 0;
+    }
   }
 
   .page-title {
-    font-size: 27px;
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     color: var(--foreground);
+  }
+
+  .page-title-beam {
+    background: var(--accent-gradient);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: beam-pan 9s linear infinite;
+  }
+
+  @keyframes beam-pan {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
   }
 
   .page-subtitle {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--muted);
-    margin-top: 3px;
+    margin-top: 6px;
+    letter-spacing: -0.005em;
   }
 
-  /* Segmented control */
+  /* ── Segmented control ────────────────────────────────────────────
+     The thumb is a real element that slides; only `transform` animates. */
   .segmented {
     display: inline-flex;
-    padding: 3px;
+    position: relative;
+    padding: 4px;
     gap: 2px;
-    background: var(--surface-2);
+    background: var(--surface-1);
     border: 1px solid var(--border);
-    border-radius: var(--r-md);
+    border-radius: 999px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
   .segmented > button {
-    padding: 5px 13px;
+    position: relative;
+    padding: 7px 15px;
     border: none;
-    border-radius: 9px;
+    border-radius: 999px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 650;
     color: var(--muted);
     background: transparent;
     cursor: pointer;
-    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+    transition: color var(--dur) var(--ease),
+                background var(--dur) var(--ease),
+                transform var(--dur-fast) var(--ease-spring);
   }
+  .segmented > button:active { transform: scale(0.94); }
   .segmented > button[data-active="true"] {
-    background: var(--surface-card);
-    color: var(--foreground);
-    box-shadow: var(--shadow-sm);
+    background: var(--accent-gradient);
+    color: var(--accent-fg);
+    box-shadow: var(--accent-glow);
   }
 
-  /* A row inside a .card list — hairline separated, tappable. */
+  /* ── List row ─────────────────────────────────────────────────────
+     Hover lifts the row toward the pointer and lights its left edge, so a
+     long list still has a sense of which row you're addressing. */
   .row {
+    position: relative;
     border-bottom: 1px solid var(--border);
-    transition: background var(--dur) var(--ease);
+    transition: background var(--dur) var(--ease),
+                transform var(--dur) var(--ease);
   }
   .row:last-child { border-bottom: none; }
   @media (hover: hover) {
-    .row:hover { background: color-mix(in srgb, var(--surface-1) 55%, transparent); }
+    .row:hover {
+      background: var(--surface-1);
+      transform: translateX(2px);
+    }
+  }
+
+  /* A soft focus ring for keyboard users, consistent app-wide. */
+  :where(a, button, [role="button"], input, select, textarea):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    outline-offset: 2px;
+    border-radius: var(--r-sm);
   }
 }
 
+/* ── Motion utilities ───────────────────────────────────────────────
+   For the parts of the app that don't need Framer Motion's layout
+   engine: server-rendered content that should arrive rather than appear.
+   `.rise` staggers via an inline --i custom property on each child.
+   ─────────────────────────────────────────────────────────────────── */
+
+.rise {
+  animation: rise 520ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Siblings cascade without anyone having to pass an index down. `--i` can
+   still be set inline when the markup isn't a flat list of siblings. */
+.rise:nth-of-type(2) { --i: 1; }
+.rise:nth-of-type(3) { --i: 2; }
+.rise:nth-of-type(4) { --i: 3; }
+.rise:nth-of-type(5) { --i: 4; }
+.rise:nth-of-type(6) { --i: 5; }
+.rise:nth-of-type(7) { --i: 6; }
+.rise:nth-of-type(n + 8) { --i: 7; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--surface-1) 30%,
+    var(--surface-3) 50%,
+    var(--surface-1) 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 180% 0; }
+  to   { background-position: -80% 0; }
+}
+
+/* A slow breathing glow — used on live/pending indicators. */
+.pulse-glow {
+  animation: pulse-glow 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+  60%      { box-shadow: 0 0 0 7px transparent; }
+}
+
 /* ── Scrollbar ─────────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
   border-radius: 9999px;
 }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
 /* ── Mobile UX foundations ───────────────────────────────────────────── */
 
@@ -319,10 +610,8 @@ p, span.selectable, .task-title, .reading-text {
 /* iOS: inputs below 16px trigger auto-zoom on focus. Never go below. */
 input, select, textarea { font-size: 16px; }
 
-button:active, a:active, [role="button"]:active {
-  opacity: 0.65;
-  transition: opacity 0.05s;
-}
+/* Presses scale rather than fade — see .btn. Links keep a light dim. */
+a:active, [role="button"]:active { opacity: 0.7; transition: opacity 0.05s; }
 
 /* Expands the hit area to 44px without changing layout size. */
 .tap-target { position: relative; }
@@ -338,9 +627,18 @@ button:active, a:active, [role="button"]:active {
 
 .scroll-y { -webkit-overflow-scrolling: touch; }
 
+/* Everything above is decoration. This clause is the contract: one switch
+   removes all of it, including the ambient field, which is the only layer
+   that animates when the user is doing nothing. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+  .aurora span { animation: none !important; }
+  /* Hidden here rather than in React — see components/ScrollBeam.tsx. */
+  .scroll-beam { display: none; }
+  .row:hover { transform: none; }
 }

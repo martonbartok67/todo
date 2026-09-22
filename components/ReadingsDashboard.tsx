@@ -107,7 +107,7 @@ export default function ReadingsDashboard({
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="page-title">
-              Readings
+              Readings<span className="page-title-beam">.</span>
             </h1>
             <p className="page-subtitle tabular-nums">
               {items.length > 0
