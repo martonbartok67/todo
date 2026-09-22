@@ -42,7 +42,7 @@ export function ResourcesDashboard({ items }: { items: EnrichedResource[] }) {
       {/* Sticky header */}
       <header className="page-header md:!static md:!backdrop-blur-none md:mb-5">
         <h1 className="page-title">
-          Files<span className="page-title-beam">.</span>
+          <span className="marked">Files</span>
         </h1>
         <p className="page-subtitle">
           {items.length > 0
@@ -101,7 +101,7 @@ export function ResourcesDashboard({ items }: { items: EnrichedResource[] }) {
                         style={{
                           width: "34px",
                           height: "34px",
-                          borderRadius: "10px",
+                          borderRadius: "var(--r-sm)",
                           background: "var(--surface-1)",
                           display: "flex",
                           alignItems: "center",

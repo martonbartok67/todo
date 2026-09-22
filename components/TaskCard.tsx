@@ -112,10 +112,8 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
           className="absolute inset-0 flex items-center pl-5"
           style={{
             opacity: swipeOpacity,
-            background: done
-              ? "color-mix(in srgb, var(--muted) 16%, transparent)"
-              : "var(--accent-gradient)",
-            color: done ? "var(--foreground)" : "var(--accent-fg)",
+            background: done ? "var(--surface-3)" : "var(--marker)",
+            color: done ? "var(--foreground)" : "var(--marker-ink)",
           }}
         >
           <motion.span style={{ scale: swipeScale }}>
@@ -160,11 +158,12 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
         whileDrag={{ cursor: "grabbing" }}
       >
         {/* Row background travels with the drag so the reveal underneath
-            is only visible where the row has actually moved. */}
+            is only visible where the row has actually moved. Solid, not
+            translucent: the reveal must not show through the row itself. */}
         <span
           aria-hidden
           className="absolute inset-0"
-          style={{ background: "var(--glass-tint)", backdropFilter: "blur(var(--glass-blur))" }}
+          style={{ background: "var(--surface-card)" }}
         />
 
         {/* Urgency rail — a bar rather than a coloured word, so the list
@@ -175,33 +174,30 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
           <span
             aria-hidden
             style={{
-              position: "absolute", left: 0, top: 8, bottom: 8, width: "3px",
-              borderRadius: "0 4px 4px 0", background: urgencyColor,
+              position: "absolute", left: 0, top: 0, bottom: 0, width: "3px",
+              background: urgencyColor,
               opacity: task.urgency === "none" ? 0.3 : 1,
-              boxShadow: task.urgency === "critical"
-                ? `0 0 14px 0 ${urgencyColor}`
-                : "none",
             }}
           />
         )}
 
         <div className="relative flex items-start gap-3" style={{ padding: "14px 14px 14px 17px" }}>
           {/* Checkbox. The tick is drawn (pathLength 0→1) rather than shown,
-              and completion throws a short burst of sparks — the one moment
-              in the app worth celebrating. */}
+              and completion throws a short burst of marks — the one moment
+              in the app worth celebrating. Done is the highlighter: the
+              same colour that marks progress everywhere else. */}
           <motion.button
             disabled={disabled || isPending}
             onClick={handleToggle}
             className="tap-target relative"
-            whileTap={{ scale: 0.82 }}
-            animate={done ? { scale: [1, 1.28, 1] } : { scale: 1 }}
-            transition={{ type: "spring", stiffness: 520, damping: 16 }}
+            whileTap={{ scale: 0.84 }}
+            animate={done ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+            transition={{ type: "spring", stiffness: 900, damping: 26 }}
             style={{
               marginTop: "1px", flexShrink: 0,
-              width: "22px", height: "22px", borderRadius: "50%",
-              border: `2px solid ${done ? "transparent" : urgencyColor}`,
-              background: done ? "var(--accent-gradient)" : "transparent",
-              boxShadow: done ? "var(--accent-glow)" : "none",
+              width: "21px", height: "21px", borderRadius: "var(--r-sm)",
+              border: `2px solid ${done ? "var(--marker)" : urgencyColor}`,
+              background: done ? "var(--marker)" : "transparent",
               display: "flex", alignItems: "center", justifyContent: "center",
               cursor: disabled ? "not-allowed" : "pointer",
               opacity: disabled ? 0.4 : 1,
@@ -212,7 +208,7 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
               {done && (
                 <motion.svg
                   width="12" height="12" viewBox="0 0 12 12" fill="none"
-                  stroke="var(--accent-fg)" strokeWidth="2.6"
+                  stroke="var(--marker-ink)" strokeWidth="3"
                   strokeLinecap="round" strokeLinejoin="round"
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                 >
@@ -271,9 +267,7 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
               {!hideCourse && (
                 <span className="inline-flex items-center gap-1.5 min-w-0">
                   <span aria-hidden style={{
-                    width: "7px", height: "7px", borderRadius: "50%",
-                    background: accent, flexShrink: 0,
-                    boxShadow: `0 0 8px -1px ${accent}`,
+                    width: "7px", height: "7px", background: accent, flexShrink: 0,
                   }} />
                   <span
                     className="truncate"
@@ -288,19 +282,19 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
                 <span style={{ fontSize: "11px", color: "var(--muted)", opacity: 0.75 }}>{typeLabel}</span>
               )}
               {task.pointsPossible != null && (
-                <span className="tabular-nums font-display" style={{ fontSize: "11px", color: "var(--muted)", opacity: 0.75 }}>
+                <span className="tabular-nums font-mono" style={{ fontSize: "11px", color: "var(--muted)", opacity: 0.75 }}>
                   {task.pointsPossible} pt
                 </span>
               )}
               {rolledUp.length > 0 && (
                 <span
-                  className="tabular-nums font-display"
+                  className="tabular-nums font-mono"
                   title={`Includes ${rolledUp.length} item${rolledUp.length === 1 ? "" : "s"} for this unit — tap to list them`}
                   style={{
-                    fontSize: "10.5px", fontWeight: 700, color: accent,
+                    fontSize: "10.5px", fontWeight: 600, color: accent,
                     background: `color-mix(in srgb, ${accent} 15%, transparent)`,
-                    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${accent} 26%, transparent)`,
-                    borderRadius: "999px", padding: "1px 8px", lineHeight: 1.55,
+                    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${accent} 30%, transparent)`,
+                    borderRadius: "var(--r-sm)", padding: "1px 7px", lineHeight: 1.55,
                   }}
                 >
                   +{rolledUp.length}
@@ -310,7 +304,7 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
               <span className="ml-auto shrink-0 flex items-center gap-1.5">
                 {task.dueAt && !done && (
                   <span
-                    className="chip tabular-nums font-display"
+                    className="chip tabular-nums"
                     style={{ color: urgencyColor }}
                     title={fromTimetable ? "Derived from the lecture timetable" : undefined}
                   >
@@ -326,7 +320,7 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
                   </span>
                 )}
                 {done && task.completedAt && (
-                  <span className="tabular-nums font-display" style={{ fontSize: "11px", color: "var(--muted)" }}>
+                  <span className="tabular-nums font-mono" style={{ fontSize: "11px", color: "var(--muted)" }}>
                     ✓ {formatDateTimeShort(task.completedAt)}
                   </span>
                 )}
@@ -341,9 +335,9 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="tap-target"
-              whileHover={{ scale: 1.15, rotate: 8, color: "var(--accent)" }}
+              whileHover={{ color: "var(--foreground)" }}
               whileTap={{ scale: 0.9 }}
-              transition={{ type: "spring", stiffness: 500, damping: 20 }}
+              transition={{ type: "spring", stiffness: 800, damping: 30 }}
               style={{ flexShrink: 0, color: "var(--muted)", padding: "3px", lineHeight: 0 }}
               aria-label="Open in Canvas"
             >
@@ -401,10 +395,10 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
                             onClick={() => handleChildToggle(child.id)}
                             className="tap-target"
                             whileTap={{ scale: 0.8 }}
-                            whileHover={{ borderColor: "var(--accent)" }}
+                            whileHover={{ borderColor: "var(--foreground)" }}
                             style={{
-                              flexShrink: 0, width: "15px", height: "15px",
-                              borderRadius: "50%", border: "1.8px solid var(--muted)",
+                              flexShrink: 0, width: "14px", height: "14px",
+                              borderRadius: "2px", border: "1.8px solid var(--muted)",
                               background: "transparent",
                               cursor: disabled ? "not-allowed" : "pointer",
                               opacity: disabled ? 0.4 : 0.7,
@@ -418,7 +412,7 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
                             {child.title}
                           </span>
                           {child.pointsPossible != null && (
-                            <span className="tabular-nums font-display shrink-0" style={{
+                            <span className="tabular-nums font-mono shrink-0" style={{
                               fontSize: "10.5px", color: "var(--muted)", opacity: 0.75,
                             }}>
                               {child.pointsPossible} pt
@@ -455,7 +449,7 @@ export const TaskCard = forwardRef<HTMLLIElement, TaskCardProps>(function TaskCa
 });
 
 /**
- * Eight sparks thrown outward from the checkbox on completion.
+ * Eight square marks thrown outward from the checkbox on completion.
  *
  * Remounted via a `key` that increments per completion, so the animation
  * replays on every tick rather than only on first mount. Pointer events are
@@ -480,10 +474,10 @@ function Burst({ fire }: { fire: boolean }) {
               y: Math.sin(angle) * 19,
               scale: 0.3,
             }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.38, ease: [0.2, 0.9, 0.25, 1] }}
             style={{
-              width: "3.5px", height: "3.5px", borderRadius: "50%",
-              background: "var(--accent)", marginLeft: "-1.75px", marginTop: "-1.75px",
+              width: "3px", height: "3px",
+              background: "var(--marker)", marginLeft: "-1.5px", marginTop: "-1.5px",
             }}
           />
         );

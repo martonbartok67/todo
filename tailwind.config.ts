@@ -24,10 +24,13 @@ const config: Config = {
         muted:      "var(--muted)",
         accent:     {
           DEFAULT: "var(--accent)",
-          2:       "var(--accent-2)",
           soft:    "var(--accent-soft)",
           strong:  "var(--accent-strong)",
           fg:      "var(--accent-fg)",
+        },
+        marker: {
+          DEFAULT: "var(--marker)",
+          ink:     "var(--marker-ink)",
         },
         surface: {
           DEFAULT: "var(--surface-card)",
@@ -50,19 +53,15 @@ const config: Config = {
         xl: "var(--r-xl)",
       },
       boxShadow: {
-        sm:   "var(--shadow-sm)",
-        md:   "var(--shadow-md)",
-        lg:   "var(--shadow-lg)",
-        glow: "var(--accent-glow)",
-      },
-      backgroundImage: {
-        beam: "var(--accent-gradient)",
+        sm: "var(--shadow-sm)",
+        md: "var(--shadow-md)",
+        lg: "var(--shadow-lg)",
       },
       fontFamily: {
-        // Space Grotesk carries titles and numerals; Inter carries prose.
-        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        // Inter for what you read, Plex Mono for what you scan.
         sans:    ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        mono:    ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        display: ["Inter", "system-ui", "sans-serif"],
+        mono:    ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       transitionTimingFunction: {
         settle: "var(--ease)",
@@ -71,17 +70,17 @@ const config: Config = {
       },
       keyframes: {
         rise: {
-          from: { opacity: "0", transform: "translate3d(0,14px,0) scale(0.985)" },
+          from: { opacity: "0", transform: "translate3d(0,8px,0)" },
           to:   { opacity: "1", transform: "none" },
         },
-        beam: {
-          "0%":   { backgroundPosition: "0% center" },
-          "100%": { backgroundPosition: "200% center" },
+        mark: {
+          from: { backgroundSize: "0% 34%" },
+          to:   { backgroundSize: "100% 34%" },
         },
       },
       animation: {
-        rise: "rise 520ms var(--ease) backwards",
-        beam: "beam 9s linear infinite",
+        rise: "rise 320ms var(--ease) backwards",
+        mark: "mark 420ms var(--ease-in-out) backwards",
       },
     },
   },

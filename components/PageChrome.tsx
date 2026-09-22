@@ -17,8 +17,8 @@ export function PageChrome({
 }) {
   return (
     <div className="min-h-screen flex" style={{ color: "var(--foreground)" }}>
-      {/* A hairline of the beam across the very top, tracking scroll depth.
-          It is the only always-visible progress affordance on mobile, where
+      {/* A highlighter rule across the very top, tracking scroll depth. It
+          is the only always-visible progress affordance on mobile, where
           there is no scrollbar. */}
       <ScrollBeam />
 
@@ -37,14 +37,14 @@ export function PageChrome({
             >
               <Link
                 href="/"
-                className="tap-target"
-                style={{ fontSize: "12px", fontWeight: 600, color: "var(--muted)", padding: "4px 0" }}
+                className="tap-target font-mono"
+                style={{ fontSize: "11px", color: "var(--muted)", padding: "4px 0" }}
               >
                 ← Tasks
               </Link>
               <span style={{ fontSize: "12px", color: "var(--border-strong)" }}>/</span>
-              <span className="truncate font-display"
-                    style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "-0.02em" }}>
+              <span className="truncate"
+                    style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "-0.03em" }}>
                 {course.name}
               </span>
             </div>

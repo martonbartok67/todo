@@ -33,8 +33,12 @@ export function ThemeToggle() {
     return (
       <div
         aria-hidden
-        className="w-10 h-10 rounded-full"
-        style={{ background: "var(--surface-1)", border: "1px solid var(--border)" }}
+        className="w-10 h-10"
+        style={{
+          background: "var(--surface-1)",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--r-md)",
+        }}
       />
     );
   }
@@ -46,16 +50,15 @@ export function ThemeToggle() {
     <motion.button
       aria-label={`Switch to ${next} mode`}
       onClick={() => setTheme(next)}
-      whileHover={{ scale: 1.07 }}
-      whileTap={{ scale: 0.88, rotate: isDark ? -35 : 35 }}
-      transition={{ type: "spring", stiffness: 480, damping: 18 }}
-      className="w-10 h-10 rounded-full flex items-center justify-center"
+      whileTap={{ scale: 0.9 }}
+      transition={{ type: "spring", stiffness: 800, damping: 30 }}
+      className="w-10 h-10 flex items-center justify-center"
       style={{
         background: "var(--surface-1)",
-        border: "1px solid var(--border)",
+        border: "1px solid var(--border-strong)",
+        borderRadius: "var(--r-md)",
         color: "var(--foreground)",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
+        boxShadow: "var(--shadow-sm)",
       }}
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -74,7 +77,7 @@ export function ThemeToggle() {
               fill="black"
               initial={{ cx: isDark ? 17 : 30, cy: isDark ? 7 : 0 }}
               animate={{ cx: isDark ? 17 : 30, cy: isDark ? 7 : 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              transition={{ type: "spring", stiffness: 600, damping: 38 }}
             />
           </mask>
         </defs>
@@ -86,13 +89,13 @@ export function ThemeToggle() {
           mask="url(#theme-bite)"
           initial={{ r: isDark ? 8.4 : 5 }}
           animate={{ r: isDark ? 8.4 : 5 }}
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
+          transition={{ type: "spring", stiffness: 600, damping: 38 }}
         />
 
         <motion.g
           animate={{ opacity: isDark ? 0 : 1, rotate: isDark ? 45 : 0, scale: isDark ? 0.5 : 1 }}
           style={{ originX: "12px", originY: "12px" }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.2, ease: [0.2, 0.9, 0.25, 1] }}
         >
           {RAYS.map(([x1, y1, x2, y2]) => (
             <line key={`${x1}-${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} />

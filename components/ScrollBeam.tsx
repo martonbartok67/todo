@@ -28,10 +28,9 @@ export function ScrollBeam() {
       aria-hidden
       className="scroll-beam fixed top-0 inset-x-0 z-50 origin-left"
       style={{
-        height: "2px",
+        height: "3px",
         scaleX: width,
-        background: "var(--accent-gradient)",
-        boxShadow: "var(--accent-glow)",
+        background: "var(--marker)",
       }}
     />
   );

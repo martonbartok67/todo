@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3F4F9" },
-    { media: "(prefers-color-scheme: dark)",  color: "#07070E" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F1EC" },
+    { media: "(prefers-color-scheme: dark)",  color: "#0B0B09" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -43,13 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
         <ThemeProvider>
-          {/* The ambient aurora field every surface refracts. Rendered once,
-              outside the route tree, so navigating never restarts it. */}
-          <div className="aurora" aria-hidden>
-            <span />
-            <span />
-            <span />
-          </div>
+          {/* Graph paper under the whole app. Static and painted once,
+              outside the route tree. */}
+          <div className="rule-grid" aria-hidden />
 
           {children}
 
@@ -59,12 +55,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             richColors
             toastOptions={{
               style: {
-                borderRadius: "var(--r-lg)",
-                border: "1px solid var(--border)",
-                background: "var(--glass-tint)",
-                backdropFilter: "blur(20px) saturate(1.6)",
+                borderRadius: "var(--r-md)",
+                border: "1px solid var(--border-strong)",
+                background: "var(--surface-card)",
                 color: "var(--foreground)",
-                boxShadow: "var(--shadow-lg)",
+                boxShadow: "var(--shadow-md)",
               },
             }}
           />

@@ -3,9 +3,9 @@
 /**
  * The desktop rail (md+).
  *
- * Same idea as the mobile tab bar: one shared marker (`layoutId="nav-beam"`)
+ * Same idea as the mobile tab bar: one shared marker (`layoutId="nav-mark"`)
  * springs between rows instead of each row fading its own background, so
- * navigation reads as a single light moving down the rail.
+ * navigation reads as a single inverted block moving down the rail.
  *
  * Purely presentational — no fetching, no state. Active state is passed in.
  */
@@ -39,26 +39,24 @@ export function Sidebar({
     <aside
       className="hidden md:flex w-64 shrink-0 flex-col gap-1.5 h-screen sticky top-0 px-4 py-7"
       style={{
-        background: "color-mix(in srgb, var(--background-alt) 55%, transparent)",
-        backdropFilter: "blur(24px) saturate(1.5)",
-        WebkitBackdropFilter: "blur(24px) saturate(1.5)",
+        background: "var(--background-alt)",
         borderRight: "1px solid var(--border)",
       }}
     >
-      {/* Wordmark. The mark itself carries the beam and rotates a few
-          degrees on hover — the one piece of pure personality in the rail. */}
+      {/* Wordmark: an inked square with a paper tick, cocked a few degrees
+          on hover — the one piece of pure personality in the rail. */}
       <div className="px-2 pb-6 mb-3" style={{ borderBottom: "1px solid var(--border)" }}>
         <Link href="/" className="flex items-center gap-3 group">
           <motion.span
             aria-hidden
-            whileHover={{ rotate: -8, scale: 1.08 }}
+            whileHover={{ rotate: -4 }}
             whileTap={{ scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 420, damping: 18 }}
+            transition={{ type: "spring", stiffness: 700, damping: 26 }}
             style={{
-              width: "34px", height: "34px", borderRadius: "12px",
-              background: "var(--accent-gradient)", color: "var(--accent-fg)",
+              width: "32px", height: "32px", borderRadius: "var(--r-sm)",
+              background: "var(--accent)", color: "var(--accent-fg)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              flexShrink: 0, boxShadow: "var(--accent-glow)",
+              flexShrink: 0, boxShadow: "var(--shadow-sm)",
             }}
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -67,9 +65,9 @@ export function Sidebar({
             </svg>
           </motion.span>
           <span className="min-w-0">
-            <span className="font-display block" style={{
+            <span className="block" style={{
               fontSize: "15px", fontWeight: 700,
-              letterSpacing: "-0.03em", color: "var(--foreground)",
+              letterSpacing: "-0.035em", color: "var(--foreground)",
             }}>
               Canvas Sync
             </span>
@@ -89,7 +87,7 @@ export function Sidebar({
             aria-current={isActive ? "page" : undefined}
             className="relative flex items-center gap-3 px-3 py-2.5 text-[13.5px]"
             style={{
-              borderRadius: "999px",
+              borderRadius: "var(--r-md)",
               fontWeight: isActive ? 650 : 500,
               color: isActive ? "var(--accent-fg)" : "var(--muted)",
               transition: "color var(--dur) var(--ease)",
@@ -97,15 +95,14 @@ export function Sidebar({
           >
             {isActive && (
               <motion.span
-                layoutId="nav-beam"
+                layoutId="nav-mark"
                 aria-hidden
                 className="absolute inset-0"
                 style={{
-                  borderRadius: "999px",
-                  background: "var(--accent-gradient)",
-                  boxShadow: "var(--accent-glow)",
+                  borderRadius: "var(--r-md)",
+                  background: "var(--accent)",
                 }}
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                transition={{ type: "spring", stiffness: 700, damping: 44 }}
               />
             )}
             <span className="relative w-[18px] h-[18px] shrink-0">{item.icon}</span>
@@ -118,14 +115,14 @@ export function Sidebar({
           rail's edge so it reads as a drawer opening, not a card appearing. */}
       {course && (
         <motion.div
-          initial={{ opacity: 0, x: -14 }}
+          initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ type: "spring", stiffness: 320, damping: 30 }}
+          transition={{ type: "spring", stiffness: 600, damping: 40 }}
           className="card mt-7 px-4 py-3.5"
         >
           <p className="section-label">Subject</p>
-          <p className="font-display text-[13.5px] font-bold mt-2 truncate"
-             style={{ letterSpacing: "-0.02em" }}>
+          <p className="text-[13.5px] font-bold mt-2 truncate"
+             style={{ letterSpacing: "-0.03em" }}>
             {course.name}
           </p>
           <Link
@@ -152,7 +149,7 @@ function SquareIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="4" width="16" height="16" rx="5" />
+      <rect x="4" y="4" width="16" height="16" rx="2" />
       <path d="M8 12l3 3 5-6" />
     </svg>
   );
@@ -162,7 +159,7 @@ function BookIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5z" />
+      <path d="M4 3.5h16v17H4z" />
       <path d="M8 3v18" />
     </svg>
   );
@@ -172,7 +169,7 @@ function FolderIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2h8.3A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" />
+      <path d="M3 6.5h6l2 2h10v10.5H3z" />
     </svg>
   );
 }

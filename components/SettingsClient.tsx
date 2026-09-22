@@ -71,8 +71,8 @@ function Toggle({ checked, onChange, disabled }: {
         position: "relative",
         width: "48px",
         height: "28px",
-        borderRadius: "14px",
-        border: checked ? "none" : "2px solid var(--border)",
+        borderRadius: "var(--r-sm)",
+        border: `2px solid ${checked ? "var(--accent)" : "var(--border-strong)"}`,
         background: checked ? "var(--accent)" : "var(--surface-1)",
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.4 : 1,
@@ -83,14 +83,15 @@ function Toggle({ checked, onChange, disabled }: {
       <span
         style={{
           position: "absolute",
-          top: checked ? "4px" : "3px",
-          left: checked ? "3px" : "3px",
+          top: "2px",
+          left: "2px",
           width: "20px",
           height: "20px",
-          borderRadius: "50%",
-          background: "white",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
-          transition: "transform 0.2s",
+          borderRadius: "2px",
+          // The knob has to contrast with whichever fill is behind it, and
+          // in dark mode the "on" fill is paper — a white knob would vanish.
+          background: checked ? "var(--accent-fg)" : "var(--muted)",
+          transition: "transform var(--dur) var(--ease), background var(--dur) var(--ease)",
           transform: checked ? "translateX(20px)" : "translateX(0)",
         }}
       />
@@ -240,7 +241,7 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
       {/* Sticky header */}
       <header className="page-header md:!static md:!backdrop-blur-none md:mb-5">
         <h1 className="page-title">
-          Settings<span className="page-title-beam">.</span>
+          <span className="marked">Settings</span>
         </h1>
         {lastSync && (
           <p className="page-subtitle">
@@ -254,7 +255,12 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
       <div style={{ padding: "18px 16px", paddingBottom: "88px" }} className="md:!p-0">
         {/* Appearance */}
         <Section title="Appearance">
-          <Row label="Theme" sublabel={theme === "dark" ? "Dark mode" : "Light mode"}>
+          {/* The sublabel waits for `themeReady` for the same reason the
+              buttons below do: next-themes only knows the theme in the
+              browser, so rendering it straight away makes the server say
+              "Light mode" and the client say "Dark mode" — a text mismatch
+              that throws out the server render for this whole route. */}
+          <Row label="Theme" sublabel={themeReady ? (theme === "dark" ? "Dark mode" : "Light mode") : " "}>
             <div
               className="segmented"
             >
@@ -305,17 +311,8 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
                   toast.error("Enable notifications first.");
                 }
               }}
-              style={{
-                width: "100%",
-                padding: "10px",
-                borderRadius: "10px",
-                border: "1px solid var(--border)",
-                background: "var(--surface-1)",
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "var(--foreground)",
-                cursor: "pointer",
-              }}
+              className="btn btn-ghost"
+              style={{ width: "100%" }}
             >
               Send test notification
             </button>
@@ -326,7 +323,7 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
         <Section title="Timetable feed">
           <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
             <div>
-              <label style={{ fontSize: "11px", color: "var(--muted)", display: "block", marginBottom: "6px" }}>
+              <label className="section-label" style={{ display: "block", marginBottom: "7px" }}>
                 iCal URL (MyTimetable)
               </label>
               <input
@@ -334,20 +331,11 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
                 value={icalInput}
                 onChange={e => setIcalInput(e.target.value)}
                 placeholder="https://mytimetable.eur.nl/...ics"
-                style={{
-                  width: "100%",
-                  background: "var(--surface-1)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "10px",
-                  padding: "10px 12px",
-                  fontSize: "13px",
-                  color: "var(--foreground)",
-                  outline: "none",
-                }}
+                className="field"
               />
             </div>
             <div>
-              <label style={{ fontSize: "11px", color: "var(--muted)", display: "block", marginBottom: "6px" }}>
+              <label className="section-label" style={{ display: "block", marginBottom: "7px" }}>
                 Label (optional)
               </label>
               <input
@@ -355,34 +343,15 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
                 value={labelInput}
                 onChange={e => setLabelInput(e.target.value)}
                 placeholder="My Timetable"
-                style={{
-                  width: "100%",
-                  background: "var(--surface-1)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "10px",
-                  padding: "10px 12px",
-                  fontSize: "13px",
-                  color: "var(--foreground)",
-                  outline: "none",
-                }}
+                className="field"
               />
             </div>
             <div className="flex gap-2">
               <button
                 onClick={handleSaveIcal}
                 disabled={isSaving || !icalInput.trim()}
-                style={{
-                  flex: 1,
-                  padding: "10px",
-                  borderRadius: "10px",
-                  background: "var(--accent)",
-                  color: "var(--accent-fg)",
-                  border: "none",
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  cursor: isSaving || !icalInput.trim() ? "not-allowed" : "pointer",
-                  opacity: isSaving || !icalInput.trim() ? 0.4 : 1,
-                }}
+                className="btn btn-primary"
+                style={{ flex: 1 }}
               >
                 {isSaving ? "Saving…" : "Save feed"}
               </button>
@@ -390,17 +359,7 @@ export function SettingsClient({ icalUrl, icalLabel, courses, lastSync }: {
                 <button
                   onClick={handleClearIcal}
                   disabled={isClearing}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "10px",
-                    border: "1px solid var(--border)",
-                    background: "var(--surface-1)",
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    color: "var(--foreground)",
-                    cursor: "pointer",
-                    opacity: isClearing ? 0.4 : 1,
-                  }}
+                  className="btn btn-ghost"
                 >
                   {isClearing ? "…" : "Clear"}
                 </button>

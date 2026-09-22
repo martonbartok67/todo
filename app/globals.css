@@ -2,138 +2,118 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 /* ═══════════════════════════════════════════════════════════════════════
-   PRISM — the design language
+   INK — the design language
 
-   Three ideas, applied everywhere:
+   Editorial, not ambient. Four rules:
 
-   1. DEPTH OVER BORDERS. Surfaces float on a live aurora field instead of
-      sitting inside boxes. Separation comes from luminance and blur, and a
-      hairline is only ever a highlight, never an outline.
-   2. ONE SIGNAL COLOUR, SPENT CAREFULLY. A violet→cyan beam marks the one
-      thing that matters on a screen (active tab, primary action, progress).
-      Everything else is neutral, so the beam always wins.
-   3. MOTION IS STATE. Nothing fades in decoratively: things move because
-      something changed. Springs for direct manipulation, eased curves for
-      layout, and a single shared timing scale so the app feels like one
-      object rather than a pile of components.
+   1. CONTRAST IS THE ACCENT. There is no brand hue doing the highlighting.
+      The emphatic state is an inversion: ink on paper becomes paper on ink.
+      Nothing to tune, nothing to tint, and it cannot look washed out.
+   2. ONE HIGHLIGHTER. A single acid lime marks progress and completion. It
+      is only ever a fill with ink on top, never text and never a glow, so
+      it stays legible in both themes and never becomes decoration.
+   3. FLAT AND EDGED. Solid fills, hairline rules, tight radii. No
+      gradients, no coloured shadows, no blur used as style. Depth comes
+      from a hard offset shadow, the way ink sits on a printed page.
+   4. MACHINE MOTION. Movement is quick and mechanical — short travel,
+      decisive curves, no float. Things snap into place rather than drift.
 
-   Dark is the primary theme and is designed first; light is a separate,
-   equally deliberate scale rather than an inversion.
+   Type is set in two families only: Inter for everything you read, IBM Plex
+   Mono for everything you scan (labels, counts, times, points).
    ═══════════════════════════════════════════════════════════════════════ */
 
 @layer base {
   :root {
-    /* ── Neutrals: cold porcelain ─────────────────────────────────── */
-    --background:      #F3F4F9;
-    --background-alt:  #EAECF5;
-    --foreground:      #0D0F1A;
-    --foreground-soft: #3A3F55;
-    --border:          rgba(16, 20, 45, 0.09);
-    --border-strong:   rgba(16, 20, 45, 0.16);
-    --muted:           #6B7192;
+    /* ── Paper ────────────────────────────────────────────────────── */
+    --background:      #F2F1EC;   /* bone, warm enough not to read as grey */
+    --background-alt:  #E9E8E1;
+    --foreground:      #14150F;
+    --foreground-soft: #43443C;
+    --border:          rgba(20, 21, 15, 0.14);
+    --border-strong:   rgba(20, 21, 15, 0.30);
+    --muted:           #6E6F65;
 
-    --surface-1:       rgba(255, 255, 255, 0.55);
-    --surface-2:       rgba(255, 255, 255, 0.78);
-    --surface-3:       rgba(13, 15, 26, 0.05);
-    --surface-card:    rgba(255, 255, 255, 0.72);
+    --surface-1:       #EDECE5;
+    --surface-2:       #E4E3DA;
+    --surface-3:       #D8D7CC;
+    --surface-card:    #FBFAF6;
 
-    /* Glass recipe — surfaces read these rather than restating them. */
-    --glass-blur:      22px;
-    --glass-tint:      rgba(255, 255, 255, 0.72);
-    --glass-edge:      rgba(255, 255, 255, 0.9);
-    --glass-shade:     rgba(16, 20, 45, 0.07);
+    /* ── The accent IS the inversion ──────────────────────────────── */
+    --accent:          #14150F;   /* also safe as text: it is the ink */
+    --accent-fg:       #FBFAF6;
+    --accent-soft:     rgba(20, 21, 15, 0.07);
+    --accent-strong:   #000000;
 
-    /* ── The beam ─────────────────────────────────────────────────── */
-    --accent:          #5B3DF5;
-    --accent-2:        #00B8D9;
-    --accent-soft:     rgba(91, 61, 245, 0.11);
-    --accent-strong:   #4526D6;
-    --accent-fg:       #FFFFFF;
-    --accent-gradient: linear-gradient(115deg, #5B3DF5 0%, #7B4BF0 45%, #00B8D9 100%);
-    --accent-glow:     0 8px 28px -8px rgba(91, 61, 245, 0.55);
+    /* ── The highlighter. Fill only, ink on top, never text. ──────── */
+    --marker:          #D4F135;
+    --marker-ink:      #14150F;
 
-    /* Aurora field — three drifting lights behind everything. */
-    /* Light needs far less: on porcelain a 0.4-alpha wash reads as a stain
-       rather than as light, and it eats the contrast of anything above it. */
-    --aurora-1: rgba(91, 61, 245, 0.20);
-    --aurora-2: rgba(0, 184, 217, 0.17);
-    --aurora-3: rgba(255, 92, 140, 0.14);
-    --aurora-opacity: 0.75;
+    /* ── Urgency: flat, hue-separated, print-ink chroma ───────────── */
+    --urgency-critical: #D62828;
+    --urgency-high:     #D96A0B;
+    --urgency-medium:   #A98600;
+    --urgency-low:      #2D6E9E;
 
-    /* ── Urgency: a heat ramp, hue-separated ──────────────────────── */
-    --urgency-critical: #E5194B;
-    --urgency-high:     #F06A1E;
-    --urgency-medium:   #C79400;
-    --urgency-low:      #3D7DF2;
+    /* ── Elevation is a hard offset, not a blur ───────────────────── */
+    --shadow-sm: 2px 2px 0 rgba(20, 21, 15, 0.10);
+    --shadow-md: 3px 3px 0 rgba(20, 21, 15, 0.14);
+    --shadow-lg: 5px 5px 0 rgba(20, 21, 15, 0.18);
 
-    /* ── Elevation: contact shadow + long soft cast ───────────────── */
-    --shadow-sm: 0 1px 2px rgba(13, 15, 40, 0.06),
-                 0 2px 8px -3px rgba(13, 15, 40, 0.08);
-    --shadow-md: 0 1px 2px rgba(13, 15, 40, 0.06),
-                 0 10px 30px -10px rgba(13, 15, 40, 0.18);
-    --shadow-lg: 0 2px 4px rgba(13, 15, 40, 0.06),
-                 0 30px 60px -20px rgba(13, 15, 40, 0.28);
+    /* ── Geometry: tight ──────────────────────────────────────────── */
+    --r-sm: 3px;
+    --r-md: 5px;
+    --r-lg: 8px;
+    --r-xl: 12px;
 
-    /* ── Geometry: generous, continuous ───────────────────────────── */
-    --r-sm: 10px;
-    --r-md: 15px;
-    --r-lg: 22px;
-    --r-xl: 30px;
+    /* ── Motion: short travel, decisive curves ────────────────────── */
+    --ease:        cubic-bezier(0.2, 0.9, 0.25, 1);    /* snap */
+    --ease-in-out: cubic-bezier(0.8, 0, 0.2, 1);       /* travel */
+    --ease-spring: cubic-bezier(0.3, 1.5, 0.6, 1);     /* overshoot */
+    --dur:      160ms;
+    --dur-fast: 90ms;
+    --dur-slow: 300ms;
 
-    /* ── Motion scale. One vocabulary for the whole app. ──────────── */
-    --ease:       cubic-bezier(0.22, 1, 0.36, 1);   /* settle */
-    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* travel */
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot */
-    --dur:      200ms;   /* the default */
-    --dur-fast: 120ms;   /* taps, hovers */
-    --dur-slow: 380ms;   /* layout, sheets */
+    /* Backdrop rule grid */
+    --rule: rgba(20, 21, 15, 0.055);
+    --rule-size: 26px;
   }
 
   .dark {
-    --background:      #07070E;
-    --background-alt:  #0B0C16;
-    --foreground:      #F2F3FA;
-    --foreground-soft: #B8BCD4;
-    --border:          rgba(255, 255, 255, 0.07);
-    --border-strong:   rgba(255, 255, 255, 0.14);
-    --muted:           #878DAD;
+    --background:      #0B0B09;
+    --background-alt:  #111210;
+    --foreground:      #F3F2EA;
+    --foreground-soft: #C3C2B8;
+    --border:          rgba(243, 242, 234, 0.14);
+    --border-strong:   rgba(243, 242, 234, 0.28);
+    --muted:           #8B8C82;
 
-    --surface-1:       rgba(255, 255, 255, 0.04);
-    --surface-2:       rgba(255, 255, 255, 0.07);
-    --surface-3:       rgba(255, 255, 255, 0.11);
-    --surface-card:    rgba(19, 20, 36, 0.66);
+    --surface-1:       #141513;
+    --surface-2:       #1C1D1A;
+    --surface-3:       #262723;
+    --surface-card:    #121311;
 
-    --glass-blur:      26px;
-    --glass-tint:      rgba(19, 20, 36, 0.66);
-    --glass-edge:      rgba(255, 255, 255, 0.14);
-    --glass-shade:     rgba(0, 0, 0, 0.5);
+    /* Inverted: on ink, the emphatic fill is paper. */
+    --accent:          #F3F2EA;
+    --accent-fg:       #0B0B09;
+    --accent-soft:     rgba(243, 242, 234, 0.10);
+    --accent-strong:   #FFFFFF;
 
-    --accent:          #8B7BFF;
-    --accent-2:        #34E0E8;
-    --accent-soft:     rgba(139, 123, 255, 0.16);
-    --accent-strong:   #A899FF;
-    --accent-fg:       #070711;
-    --accent-gradient: linear-gradient(115deg, #8B7BFF 0%, #A07BFF 45%, #34E0E8 100%);
-    --accent-glow:     0 8px 32px -8px rgba(139, 123, 255, 0.5);
+    --marker:          #CFF029;
+    --marker-ink:      #0B0B09;
 
-    --aurora-1: rgba(120, 90, 255, 0.62);
-    --aurora-2: rgba(0, 200, 235, 0.40);
-    --aurora-3: rgba(255, 70, 130, 0.34);
-    --aurora-opacity: 1;
+    --urgency-critical: #FF5C4D;
+    --urgency-high:     #FF9D2E;
+    --urgency-medium:   #E3C53A;
+    --urgency-low:      #68A8DC;
 
-    --urgency-critical: #FF5C79;
-    --urgency-high:     #FF9A4D;
-    --urgency-medium:   #E8C34A;
-    --urgency-low:      #6FA8FF;
+    --shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.6);
+    --shadow-md: 3px 3px 0 rgba(0, 0, 0, 0.7);
+    --shadow-lg: 5px 5px 0 rgba(0, 0, 0, 0.8);
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45),
-                 0 14px 34px -12px rgba(0, 0, 0, 0.7);
-    --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.5),
-                 0 36px 70px -22px rgba(0, 0, 0, 0.85);
+    --rule: rgba(243, 242, 234, 0.05);
   }
 }
 
@@ -153,246 +133,163 @@ html, body {
 }
 
 body {
-  /* Deliberately transparent. The page background lives on <html> (it is
-     what propagates to the canvas), which leaves the aurora — a z-index:-1
-     child of body — painting above the canvas and below all content. Give
-     body its own background colour and it covers the field entirely: in
-     CSS painting order a block-level descendant's background comes after
+  /* Transparent on purpose: the page colour lives on <html>, which leaves
+     the rule grid — a z-index:-1 child of body — painting above the canvas
+     and below all content. Give body a background and it covers the grid,
+     because a block-level descendant's background paints after
      negative-z-index children. */
   background-color: transparent;
   color: var(--foreground);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 450;
-  letter-spacing: -0.011em;
-  font-feature-settings: "kern" 1, "liga" 1, "cv11" 1, "ss01" 1;
+  letter-spacing: -0.012em;
+  font-feature-settings: "kern" 1, "liga" 1, "ss01" 1;
   overscroll-behavior-y: contain;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
 
-/* ── The aurora field ────────────────────────────────────────────────
-   A fixed, non-interactive layer of three slow-drifting lights, painted
-   once behind the whole app. It never re-renders with React, transforms
-   only (so it stays on the compositor), and gives every translucent
-   surface above it something to refract. This is the single biggest
-   reason the UI reads as depth rather than as stacked rectangles.
+/* ── The rule grid ───────────────────────────────────────────────────
+   Graph paper under the whole app: two repeating-linear-gradients at one
+   hairline each, plus a grain wash. Static, painted once, no animation and
+   no blur — it gives the flat surfaces something to sit on without any of
+   the ambient drift this language is a reaction against.
    ─────────────────────────────────────────────────────────────────── */
 
-.aurora {
+.rule-grid {
   position: fixed;
-  inset: -25vmax;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: var(--aurora-opacity);
-  overflow: hidden;
-  contain: strict;
+  background-image:
+    repeating-linear-gradient(to right,  var(--rule) 0 1px, transparent 1px var(--rule-size)),
+    repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px var(--rule-size));
 }
 
-.aurora span {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  filter: blur(90px);
-  will-change: transform;
-}
-
-.aurora span:nth-child(1) {
-  width: 52vmax; height: 52vmax;
-  top: 2%; left: -6%;
-  background: var(--aurora-1);
-  animation: drift-a 26s var(--ease-in-out) infinite;
-}
-.aurora span:nth-child(2) {
-  width: 44vmax; height: 44vmax;
-  top: 32%; right: -8%;
-  background: var(--aurora-2);
-  animation: drift-b 32s var(--ease-in-out) infinite;
-}
-.aurora span:nth-child(3) {
-  width: 38vmax; height: 38vmax;
-  bottom: -6%; left: 24%;
-  background: var(--aurora-3);
-  animation: drift-c 38s var(--ease-in-out) infinite;
-}
-
-/* A fine grain over the whole field. Kills the banding that large,
-   heavily-blurred gradients show on 8-bit panels. */
-.aurora::after {
+/* Grain. Kills the flatness of large solid areas on big screens. */
+.rule-grid::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.32;
+  opacity: 0.22;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-}
-
-@keyframes drift-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33%      { transform: translate3d(8vmax, 6vmax, 0) scale(1.14); }
-  66%      { transform: translate3d(-5vmax, 10vmax, 0) scale(0.92); }
-}
-@keyframes drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  40%      { transform: translate3d(-10vmax, -7vmax, 0) scale(1.2); }
-  75%      { transform: translate3d(4vmax, 8vmax, 0) scale(0.95); }
-}
-@keyframes drift-c {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
-  50%      { transform: translate3d(9vmax, -9vmax, 0) scale(0.88); }
 }
 
 /* ── Component layer ─────────────────────────────────────────────── */
 
 @layer components {
 
-  /* The universal surface: glass over the aurora, lit along its top edge. */
+  /* The universal surface: a solid card with a hairline and a hard shadow.
+     No translucency — the grid reads between cards, not through them. */
   .card {
     position: relative;
-    background: var(--glass-tint);
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
+    background: var(--surface-card);
     border: 1px solid var(--border);
     border-radius: var(--r-lg);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
 
-  /* The lit edge. A 1px gradient that fades left-to-right, which is what
-     makes a flat rectangle read as a bevelled pane. */
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--glass-edge) 22%,
-      var(--glass-edge) 78%,
-      transparent
-    );
-    pointer-events: none;
-  }
-
   .card-raised { box-shadow: var(--shadow-md); }
 
-  /* Micro-label. Tracked out wide so it reads as a rule, not as text. */
+  /* Micro-label: monospace, tracked out, so it reads as apparatus rather
+     than as prose. */
   .section-label {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  /* Status pill. Tint derives from `color`, so one class covers every hue. */
+  /* Status pill. Tint comes from `color`, so one class covers every hue. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 10px;
-    border-radius: 999px;
+    padding: 2px 8px;
+    border-radius: var(--r-sm);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;
-    background: color-mix(in srgb, currentColor 14%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
-    transition: transform var(--dur-fast) var(--ease-spring);
+    background: color-mix(in srgb, currentColor 13%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
   }
   .chip-outline {
     background: transparent;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
   }
 
   /* ── Buttons ──────────────────────────────────────────────────────
-     Press is a spring-scale, not an opacity change: the control should
-     feel like it takes the force of the tap. */
+     Press physically drops the button onto the page: it slides into its
+     own shadow. Two properties, no colour change, and it reads as a real
+     key being pushed. */
   .btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 42px;
-    padding: 0 18px;
-    border-radius: 999px;
-    border: 1px solid transparent;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-strong);
     font-size: 13px;
-    font-weight: 650;
-    letter-spacing: -0.005em;
+    font-weight: 600;
+    letter-spacing: -0.008em;
     cursor: pointer;
-    overflow: hidden;
-    isolation: isolate;
-    transition: transform var(--dur-fast) var(--ease-spring),
-                box-shadow var(--dur) var(--ease),
+    transition: transform var(--dur-fast) var(--ease),
+                box-shadow var(--dur-fast) var(--ease),
                 background var(--dur) var(--ease),
-                opacity var(--dur) var(--ease);
+                color var(--dur) var(--ease);
   }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn:not(:disabled):active { transform: scale(0.955); }
+  .btn:disabled { cursor: not-allowed; }
 
   .btn-primary {
-    background: var(--accent-gradient);
-    background-size: 180% 180%;
-    background-position: 0% 50%;
+    background: var(--accent);
     color: var(--accent-fg);
-    box-shadow: var(--accent-glow);
-    transition: transform var(--dur-fast) var(--ease-spring),
-                background-position var(--dur-slow) var(--ease),
-                box-shadow var(--dur) var(--ease);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
   }
-  /* The beam slides across the button on hover — the gradient moves, no
-     extra element and no repaint of anything underneath. */
-  .btn-primary:not(:disabled):hover {
-    background-position: 100% 50%;
-    box-shadow: var(--accent-glow), var(--shadow-md);
+  .btn-primary:not(:disabled):hover { box-shadow: var(--shadow-lg); }
+  .btn-primary:not(:disabled):active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
 
-  /* A disabled gradient button is the worst case for contrast: in dark
-     mode `--accent-fg` is near-black, and dimming the violet underneath it
-     leaves unreadable text on a muddy fill. Disabled drops the gradient
-     entirely and states itself in muted-on-surface instead. */
+  /* Disabled states drop the inversion entirely rather than dimming it —
+     a 40%-opacity solid fill reads as a rendering fault, not as "off". */
   .btn-primary:disabled {
     background: var(--surface-2);
     color: var(--muted);
-    box-shadow: none;
-    opacity: 1;
     border-color: var(--border);
+    box-shadow: none;
   }
-
-  /* Specular sweep on press. */
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 520ms var(--ease-in-out);
-  }
-  .btn-primary:not(:disabled):hover::after { transform: translateX(120%); }
 
   .btn-ghost {
-    background: var(--surface-2);
+    background: var(--surface-1);
     color: var(--foreground-soft);
     border-color: var(--border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
   .btn-ghost:not(:disabled):hover {
-    background: var(--surface-3);
+    background: var(--surface-2);
     color: var(--foreground);
   }
+  .btn-ghost:not(:disabled):active { transform: translate(1px, 1px); }
+  .btn-ghost:disabled { opacity: 0.45; }
 
   .btn-danger {
-    background: color-mix(in srgb, var(--urgency-critical) 12%, transparent);
+    background: transparent;
     color: var(--urgency-critical);
-    border-color: color-mix(in srgb, var(--urgency-critical) 30%, transparent);
+    border-color: color-mix(in srgb, var(--urgency-critical) 45%, transparent);
   }
   .btn-danger:not(:disabled):hover {
-    background: color-mix(in srgb, var(--urgency-critical) 20%, transparent);
+    background: color-mix(in srgb, var(--urgency-critical) 12%, transparent);
   }
+  .btn-danger:disabled { opacity: 0.45; }
 
   /* ── Fields ───────────────────────────────────────────────────── */
   .field {
@@ -400,7 +297,7 @@ body {
     background: var(--surface-1);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    padding: 12px 14px;
+    padding: 11px 13px;
     color: var(--foreground);
     outline: none;
     transition: border-color var(--dur) var(--ease),
@@ -409,139 +306,138 @@ body {
   }
   .field::placeholder { color: var(--muted); }
   .field:focus {
-    background: var(--surface-2);
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    box-shadow: 0 0 0 4px var(--accent-soft), var(--accent-glow);
+    background: var(--surface-card);
+    border-color: var(--accent);
+    /* The highlighter marks the focused field — the one place a colour
+       cue beats a contrast cue, because contrast is already spent on
+       the text inside. */
+    box-shadow: inset 3px 0 0 0 var(--marker);
   }
 
-  /* ── Page header ──────────────────────────────────────────────────
-     Sticky glass that only starts blurring once content is behind it. */
+  /* ── Page header ─────────────────────────────────────────────── */
   .page-header {
     position: sticky;
     top: 0;
     z-index: 30;
-    padding: calc(env(safe-area-inset-top) + 22px) 16px 16px;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--background) 92%, transparent) 40%,
-      transparent 100%
-    );
-    backdrop-filter: blur(20px) saturate(1.6);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    padding: calc(env(safe-area-inset-top) + 20px) 16px 14px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
   }
 
-  /* Display type: tight, optical, with the beam running through it. */
-  /* On desktop the header is a static block inside the column, so its
-     mobile scrim would paint as a hard-edged dark panel over the aurora.
-     There is nothing scrolling under it there — drop it. */
+  /* On desktop the header is a static block inside the column: no content
+     passes under it, so it needs neither the fill nor the rule. */
   @media (min-width: 768px) {
     .page-header {
       background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+      border-bottom: none;
       padding-top: 0;
     }
   }
 
+  /* Display type: heavy, very tight, optically large. */
   .page-title {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
     color: var(--foreground);
   }
 
-  .page-title-beam {
-    background: var(--accent-gradient);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: beam-pan 9s linear infinite;
+  /* The highlighter stroke through a title word. Drawn as a background
+     sized to the bottom third of the line, exactly like a marker pen: it
+     sits behind the glyphs, so the ink stays at full contrast. */
+  .marked {
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-repeat: no-repeat;
+    /* The stroke has to cut across the lower third of the glyphs, not sit
+       under them: with a 0.98 line-height the line box bottom is well
+       below the baseline, so the band is anchored at 72% and kept thick
+       enough to overlap the letterforms. */
+    background-position: 0 72%;
+    background-size: 100% 38%;
+    padding: 0 3px;
+    /* Only the stroke animates, and only once on mount. */
+    animation: mark-in 420ms var(--ease-in-out) backwards;
   }
 
-  @keyframes beam-pan {
-    0%   { background-position: 0% center; }
-    100% { background-position: 200% center; }
+  @keyframes mark-in {
+    from { background-size: 0% 38%; }
+    to   { background-size: 100% 38%; }
   }
 
   .page-subtitle {
-    font-size: 12.5px;
-    font-weight: 500;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 400;
     color: var(--muted);
-    margin-top: 6px;
-    letter-spacing: -0.005em;
+    margin-top: 8px;
+    letter-spacing: -0.01em;
   }
 
   /* ── Segmented control ────────────────────────────────────────────
-     The thumb is a real element that slides; only `transform` animates. */
+     The selected segment inverts. No sliding pill, no tint: the control
+     reads like a pressed key on a machine. */
   .segmented {
     display: inline-flex;
     position: relative;
-    padding: 4px;
-    gap: 2px;
+    padding: 3px;
+    gap: 3px;
     background: var(--surface-1);
     border: 1px solid var(--border);
-    border-radius: 999px;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    border-radius: var(--r-md);
   }
   .segmented > button {
     position: relative;
-    padding: 7px 15px;
+    padding: 6px 13px;
     border: none;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 650;
+    border-radius: var(--r-sm);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--muted);
     background: transparent;
     cursor: pointer;
-    transition: color var(--dur) var(--ease),
-                background var(--dur) var(--ease),
-                transform var(--dur-fast) var(--ease-spring);
+    transition: color var(--dur-fast) var(--ease),
+                background var(--dur-fast) var(--ease),
+                transform var(--dur-fast) var(--ease);
   }
-  .segmented > button:active { transform: scale(0.94); }
+  .segmented > button:active { transform: translateY(1px); }
   .segmented > button[data-active="true"] {
-    background: var(--accent-gradient);
+    background: var(--accent);
     color: var(--accent-fg);
-    box-shadow: var(--accent-glow);
   }
 
-  /* ── List row ─────────────────────────────────────────────────────
-     Hover lifts the row toward the pointer and lights its left edge, so a
-     long list still has a sense of which row you're addressing. */
+  /* ── List row ─────────────────────────────────────────────────── */
   .row {
     position: relative;
     border-bottom: 1px solid var(--border);
-    transition: background var(--dur) var(--ease),
-                transform var(--dur) var(--ease);
+    transition: background var(--dur-fast) var(--ease);
   }
   .row:last-child { border-bottom: none; }
   @media (hover: hover) {
-    .row:hover {
-      background: var(--surface-1);
-      transform: translateX(2px);
-    }
+    .row:hover { background: var(--surface-1); }
   }
 
-  /* A soft focus ring for keyboard users, consistent app-wide. */
   :where(a, button, [role="button"], input, select, textarea):focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: var(--r-sm);
   }
 }
 
 /* ── Motion utilities ───────────────────────────────────────────────
-   For the parts of the app that don't need Framer Motion's layout
-   engine: server-rendered content that should arrive rather than appear.
-   `.rise` staggers via an inline --i custom property on each child.
+   For server-rendered content that should arrive rather than appear.
+   Travel is 8px and the curve is a snap: this language does not float.
    ─────────────────────────────────────────────────────────────────── */
 
 .rise {
-  animation: rise 520ms var(--ease) backwards;
-  animation-delay: calc(var(--i, 0) * 55ms);
+  animation: rise 320ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* Siblings cascade without anyone having to pass an index down. `--i` can
@@ -554,11 +450,6 @@ body {
 .rise:nth-of-type(7) { --i: 6; }
 .rise:nth-of-type(n + 8) { --i: 7; }
 
-@keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
-  to   { opacity: 1; transform: none; }
-}
-
 .shimmer {
   background: linear-gradient(
     100deg,
@@ -567,7 +458,7 @@ body {
     var(--surface-1) 70%
   );
   background-size: 220% 100%;
-  animation: shimmer 1.4s linear infinite;
+  animation: shimmer 1.2s linear infinite;
 }
 
 @keyframes shimmer {
@@ -575,14 +466,13 @@ body {
   to   { background-position: -80% 0; }
 }
 
-/* A slow breathing glow — used on live/pending indicators. */
-.pulse-glow {
-  animation: pulse-glow 2.4s var(--ease-in-out) infinite;
-}
+/* A blinking mark for live/pending indicators. Square, stepped, no fade —
+   a cursor rather than a pulse. */
+.blink { animation: blink 1.1s steps(1, end) infinite; }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
-  60%      { box-shadow: 0 0 0 7px transparent; }
+@keyframes blink {
+  0%, 55%  { opacity: 1; }
+  56%, 100% { opacity: 0.25; }
 }
 
 /* ── Scrollbar ─────────────────────────────────────────────────────── */
@@ -590,7 +480,7 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 9999px;
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
@@ -610,8 +500,7 @@ p, span.selectable, .task-title, .reading-text {
 /* iOS: inputs below 16px trigger auto-zoom on focus. Never go below. */
 input, select, textarea { font-size: 16px; }
 
-/* Presses scale rather than fade — see .btn. Links keep a light dim. */
-a:active, [role="button"]:active { opacity: 0.7; transition: opacity 0.05s; }
+a:active, [role="button"]:active { opacity: 0.75; transition: opacity 0.05s; }
 
 /* Expands the hit area to 44px without changing layout size. */
 .tap-target { position: relative; }
@@ -628,8 +517,7 @@ a:active, [role="button"]:active { opacity: 0.7; transition: opacity 0.05s; }
 .scroll-y { -webkit-overflow-scrolling: touch; }
 
 /* Everything above is decoration. This clause is the contract: one switch
-   removes all of it, including the ambient field, which is the only layer
-   that animates when the user is doing nothing. */
+   removes all of it. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -637,8 +525,7 @@ a:active, [role="button"]:active { opacity: 0.7; transition: opacity 0.05s; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .aurora span { animation: none !important; }
   /* Hidden here rather than in React — see components/ScrollBeam.tsx. */
   .scroll-beam { display: none; }
-  .row:hover { transform: none; }
+  .marked { animation: none; }
 }

@@ -14,15 +14,15 @@ const TABS: Tab[] = [
 ];
 
 /**
- * The mobile tab bar — a floating glass capsule rather than an edge-to-edge
- * strip, so the aurora reads underneath it and the bar belongs to the app
- * instead of to the device.
+ * The mobile tab bar — a floating slab rather than an edge-to-edge strip,
+ * so the grid reads around it and the bar belongs to the app instead of to
+ * the device.
  *
- * The active marker is a single shared element (`layoutId="tab-beam"`).
+ * The active marker is a single shared element (`layoutId="tab-mark"`).
  * Framer Motion measures its old and new box across renders and springs it
- * between them, so switching tabs slides one light along the bar rather
- * than cross-fading five independent pills. That continuity is the whole
- * point: it tells you where you came from.
+ * between them, so switching tabs slides one inverted block along the bar
+ * rather than cross-fading five independent pills. The spring is stiff and
+ * heavily damped on purpose: the block should arrive, not swing.
  */
 export function BottomTabs({ active }: { active: string }) {
   return (
@@ -32,18 +32,16 @@ export function BottomTabs({ active }: { active: string }) {
       style={{ bottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
     >
       <motion.ul
-        initial={{ y: 70, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 320, damping: 30, delay: 0.1 }}
+        initial={{ y: 70 }}
+        animate={{ y: 0 }}
+        transition={{ type: "spring", stiffness: 600, damping: 42, delay: 0.06 }}
         className="flex w-full max-w-md"
         style={{
-          background: "var(--glass-tint)",
-          backdropFilter: "blur(26px) saturate(1.8)",
-          WebkitBackdropFilter: "blur(26px) saturate(1.8)",
-          border: "1px solid var(--border)",
-          borderRadius: "999px",
-          boxShadow: "var(--shadow-lg)",
-          padding: "7px 6px",
+          background: "var(--surface-card)",
+          border: "1px solid var(--border-strong)",
+          borderRadius: "var(--r-lg)",
+          boxShadow: "var(--shadow-md)",
+          padding: "6px",
         }}
       >
         {TABS.map((t) => {
@@ -57,21 +55,20 @@ export function BottomTabs({ active }: { active: string }) {
                 style={{
                   color: isActive ? "var(--accent-fg)" : "var(--muted)",
                   minHeight: "46px",
-                  borderRadius: "999px",
+                  borderRadius: "var(--r-md)",
                   transition: "color var(--dur) var(--ease)",
                 }}
               >
                 {isActive && (
                   <motion.span
-                    layoutId="tab-beam"
+                    layoutId="tab-mark"
                     aria-hidden
                     className="absolute inset-0"
                     style={{
-                      borderRadius: "999px",
-                      background: "var(--accent-gradient)",
-                      boxShadow: "var(--accent-glow)",
+                      borderRadius: "var(--r-md)",
+                      background: "var(--accent)",
                     }}
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    transition={{ type: "spring", stiffness: 700, damping: 44 }}
                   />
                 )}
 
@@ -79,20 +76,21 @@ export function BottomTabs({ active }: { active: string }) {
                     reads as the tab standing up to meet you. */}
                 <motion.span
                   className="relative w-[20px] h-[20px]"
-                  animate={{ y: isActive ? -1 : 0, scale: isActive ? 1.06 : 1 }}
-                  whileTap={{ scale: 0.86 }}
-                  transition={{ type: "spring", stiffness: 500, damping: 24 }}
+                  animate={{ y: isActive ? -1 : 0 }}
+                  whileTap={{ scale: 0.88 }}
+                  transition={{ type: "spring", stiffness: 800, damping: 30 }}
                 >
                   {t.icon}
                 </motion.span>
 
                 <span
-                  className="relative font-display"
+                  className="relative font-mono"
                   style={{
-                    fontSize: "9.5px",
-                    fontWeight: 700,
+                    fontSize: "9px",
+                    fontWeight: 500,
                     lineHeight: 1,
-                    letterSpacing: "0.02em",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
                   }}
                 >
                   {t.label}
@@ -110,7 +108,7 @@ function TasksIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="4" width="16" height="16" rx="5" />
+      <rect x="4" y="4" width="16" height="16" rx="2" />
       <path d="M8 12l3 3 5-6" />
     </svg>
   );
@@ -119,7 +117,7 @@ function ReadingsIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5z" />
+      <path d="M4 3.5h16v17H4z" />
       <path d="M8 3v18" />
     </svg>
   );
@@ -128,7 +126,7 @@ function TimetableIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4.5" width="18" height="17" rx="4.5" />
+      <rect x="3" y="4.5" width="18" height="17" rx="2" />
       <path d="M8 2.5v4M16 2.5v4M3 10.5h18" />
     </svg>
   );
@@ -137,7 +135,7 @@ function ResourcesIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
          strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2h8.3A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" />
+      <path d="M3 6.5h6l2 2h10v10.5H3z" />
     </svg>
   );
 }

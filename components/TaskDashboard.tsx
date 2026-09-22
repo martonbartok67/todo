@@ -91,11 +91,11 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
           <div className="min-w-0">
             <motion.h1
               className="page-title"
-              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, ease: [0.2, 0.9, 0.25, 1] }}
             >
-              Tasks<span className="page-title-beam">.</span>
+              <span className="marked">Tasks</span>
             </motion.h1>
             {lastSync && (
               <p className="page-subtitle tabular-nums">
@@ -133,32 +133,30 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
         {pending.length === 0 && (
           <motion.div
             className="card"
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 600, damping: 42 }}
             style={{ padding: "52px 20px", textAlign: "center" }}
           >
             {/* A tick that draws itself, then breathes. The empty state is
                 the reward screen — it should feel like one. */}
             <motion.svg
               width="46" height="46" viewBox="0 0 24 24" fill="none"
-              stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+              stroke="var(--foreground)" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter"
               style={{ margin: "0 auto 14px", display: "block" }}
-              animate={{ scale: [1, 1.06, 1] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
-              <motion.circle
-                cx="12" cy="12" r="9.5"
+              <motion.rect
+                x="2.5" y="2.5" width="19" height="19"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.5, ease: [0.8, 0, 0.2, 1] }}
               />
               <motion.path
-                d="M7.5 12.4 L10.6 15.5 L16.5 8.8"
+                d="M7 12.4 L10.6 16 L17 8.4"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-                transition={{ duration: 0.45, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, delay: 0.35, ease: [0.8, 0, 0.2, 1] }}
               />
             </motion.svg>
-            <p className="font-display" style={{ fontSize: "17px", fontWeight: 700, letterSpacing: "-0.03em" }}>
+            <p style={{ fontSize: "17px", fontWeight: 700, letterSpacing: "-0.035em" }}>
               Nothing pending
             </p>
             <p style={{ fontSize: "13px", color: "var(--muted)", marginTop: "5px" }}>
@@ -178,9 +176,9 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                 <motion.section
                   key={urgency}
                   layout
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 32 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 42 }}
                   style={{ marginBottom: "18px" }}
                 >
                   <div className="card">
@@ -188,9 +186,10 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                       onClick={() => toggleGroup(key)}
                       className="flex items-center justify-between w-full"
                       style={{
-                        background: `linear-gradient(100deg, color-mix(in srgb, ${uc} 16%, transparent), transparent 70%)`,
-                        borderBottom: open ? `1px solid color-mix(in srgb, ${uc} 20%, transparent)` : "none",
-                        padding: "13px 15px",
+                        background: `color-mix(in srgb, ${uc} 10%, var(--surface-card))`,
+                        borderBottom: open ? `1px solid color-mix(in srgb, ${uc} 28%, transparent)` : "none",
+                        borderLeft: `3px solid ${uc}`,
+                        padding: "12px 15px",
                         border: "none",
                         cursor: "pointer",
                       }}
@@ -199,12 +198,12 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                       <span className="flex items-center gap-2.5 min-w-0">
                         <Caret open={open} color={uc} />
                         <span aria-hidden style={{
-                          width: "8px", height: "8px", borderRadius: "50%",
-                          background: uc, flexShrink: 0,
-                          boxShadow: `0 0 0 3px color-mix(in srgb, ${uc} 20%, transparent)`,
+                          width: "8px", height: "8px", background: uc, flexShrink: 0,
                         }} />
                         <span className="truncate" style={{
-                          fontSize: "12.5px", fontWeight: 650, color: uc, letterSpacing: "-0.015em",
+                          fontSize: "12px", fontWeight: 600, color: uc,
+                          letterSpacing: "0.01em", textTransform: "uppercase",
+                          fontFamily: "'IBM Plex Mono', ui-monospace, monospace",
                         }}>
                           {URGENCY_SECTION[urgency].label}
                         </span>
@@ -249,18 +248,19 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                 <motion.section
                   key={group.courseCanvasId}
                   layout
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 32 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 42 }}
                   style={{ marginBottom: "18px" }}
                 >
                   <div className="card">
                     <div
                       className="flex items-center gap-2.5"
                       style={{
-                        background: `linear-gradient(100deg, color-mix(in srgb, ${accent} 16%, transparent), transparent 70%)`,
-                        borderBottom: open ? `1px solid color-mix(in srgb, ${accent} 20%, transparent)` : "none",
-                        padding: "12px 15px",
+                        background: `color-mix(in srgb, ${accent} 10%, var(--surface-card))`,
+                        borderBottom: open ? `1px solid color-mix(in srgb, ${accent} 28%, transparent)` : "none",
+                        borderLeft: `3px solid ${accent}`,
+                        padding: "11px 15px",
                       }}
                     >
                       <button
@@ -272,14 +272,12 @@ export default function TaskDashboard({ pending, byCourse, completed, lastSync }
                         <Caret open={open} color={accent} />
                       </button>
                       <span aria-hidden style={{
-                        width: "8px", height: "8px", borderRadius: "50%",
-                        background: accent, flexShrink: 0,
-                        boxShadow: `0 0 0 3px color-mix(in srgb, ${accent} 20%, transparent)`,
+                        width: "8px", height: "8px", background: accent, flexShrink: 0,
                       }} />
                       <Link
                         href={`/subjects/${group.courseCanvasId}`}
-                        className="truncate font-display hover:opacity-75 transition-opacity"
-                        style={{ fontSize: "13px", fontWeight: 700, color: accent, flex: 1, minWidth: 0, letterSpacing: "-0.02em" }}
+                        className="truncate hover:opacity-75 transition-opacity"
+                        style={{ fontSize: "13px", fontWeight: 700, color: accent, flex: 1, minWidth: 0, letterSpacing: "-0.025em" }}
                       >
                         {group.courseName}
                       </Link>
@@ -373,26 +371,27 @@ function Stat({
   return (
     <motion.div
       title={hint}
-      initial={{ opacity: 0, y: 8, scale: 0.94 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      whileHover={{ y: -2, scale: 1.03 }}
-      transition={{ type: "spring", stiffness: 420, damping: 28 }}
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -1 }}
+      transition={{ type: "spring", stiffness: 700, damping: 40 }}
       style={{
         display: "flex", alignItems: "baseline", gap: "6px",
-        padding: "6px 13px",
-        borderRadius: "999px",
+        padding: "5px 10px",
+        borderRadius: "var(--r-sm)",
         background: "var(--surface-1)",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
         border: "1px solid var(--border)",
         cursor: hint ? "pointer" : "default",
       }}
     >
-      <span className="tabular-nums font-display"
-            style={{ fontSize: "15px", fontWeight: 700, color, lineHeight: 1 }}>
+      <span className="tabular-nums font-mono"
+            style={{ fontSize: "14px", fontWeight: 600, color, lineHeight: 1 }}>
         <CountUp to={value} />
       </span>
-      <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--muted)", lineHeight: 1 }}>
+      <span className="font-mono" style={{
+        fontSize: "10px", fontWeight: 400, color: "var(--muted)", lineHeight: 1,
+        letterSpacing: "0.06em", textTransform: "uppercase",
+      }}>
         {label}
       </span>
     </motion.div>

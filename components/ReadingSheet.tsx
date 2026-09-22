@@ -126,11 +126,7 @@ export function ReadingSheet({
           transition={{ duration: 0.15 }}
           onClick={onClose}
           className="absolute inset-0"
-          style={{
-            background: "rgba(4, 4, 12, 0.5)",
-            backdropFilter: "blur(10px) saturate(0.85)",
-            WebkitBackdropFilter: "blur(10px) saturate(0.85)",
-          }}
+          style={{ background: "rgba(10, 10, 8, 0.55)" }}
           aria-hidden
         />
         {/* Panel */}
@@ -140,7 +136,7 @@ export function ReadingSheet({
           initial={{ x: "100%" }}
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
-          transition={{ type: "spring", stiffness: 340, damping: 38 }}
+          transition={{ type: "spring", stiffness: 620, damping: 46 }}
           /* Drag right to dismiss: on a phone the close button is at the
              far top corner, which is the hardest place to reach one-handed.
              The panel is only draggable rightwards, so an inner horizontal
@@ -154,10 +150,8 @@ export function ReadingSheet({
           }}
           className="absolute right-0 top-0 h-full w-full sm:w-[440px] flex flex-col"
           style={{
-            background: "var(--glass-tint)",
-            backdropFilter: "blur(30px) saturate(1.8)",
-            WebkitBackdropFilter: "blur(30px) saturate(1.8)",
-            borderLeft: "1px solid var(--border)",
+            background: "var(--surface-card)",
+            borderLeft: "1px solid var(--border-strong)",
             boxShadow: "var(--shadow-lg)",
           }}
         >
@@ -166,13 +160,13 @@ export function ReadingSheet({
             aria-hidden
             className="sm:hidden absolute left-1.5 top-1/2 -translate-y-1/2"
             style={{
-              width: "4px", height: "42px", borderRadius: "999px",
+              width: "3px", height: "40px",
               background: "var(--border-strong)",
             }}
           />
           {/* Header */}
           <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-            <h2 className="font-display text-[15px] font-bold" style={{ letterSpacing: "-0.03em" }}>
+            <h2 className="text-[15px] font-bold" style={{ letterSpacing: "-0.035em" }}>
               {isEdit ? "Edit reading" : "Add reading"}
             </h2>
             <button

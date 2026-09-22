@@ -3,41 +3,43 @@
  *
  * One palette, one hash, so a subject is the same colour everywhere.
  *
- * Retuned for the PRISM language: these sit on a dark, luminous field and
- * are used as glowing dots and tinted headers, so they are picked at high
- * chroma and mid lightness. That is the range that survives both a bright
- * porcelain background and a near-black one without either washing out or
- * turning into mud. The palette is hue-spread rather than a single-hue
- * ramp: subjects need to be told apart at a glance, not ordered.
+ * Tuned for INK: these print as small solid pips and 3px rules against
+ * either bone or near-black, so they are picked at printing-ink chroma —
+ * saturated but not fluorescent, and mid-lightness so neither background
+ * swallows them. No violet anywhere: that hue belongs to the highlighter's
+ * opposite corner of the wheel and muddies against lime.
+ *
+ * The palette is hue-spread rather than a single-hue ramp: subjects need
+ * to be told apart at a glance, not ordered.
  */
 
 const PALETTE = [
-  "#6C5CE7", // violet
-  "#00C2CB", // teal
-  "#F0567A", // rose
-  "#F79A2B", // amber
-  "#3D8BFD", // azure
-  "#18B87C", // emerald
-  "#B15BE0", // orchid
-  "#FF6B4A", // coral
-  "#D9B400", // gold
-  "#4ECDC4", // aqua
+  "#C2371F", // vermilion
+  "#1E6F5C", // pine
+  "#B4671A", // ochre
+  "#2C5F8A", // prussian
+  "#9A1F4B", // carmine
+  "#4C7A1F", // moss
+  "#A8871B", // brass
+  "#1F6C86", // petrol
+  "#7A3B12", // umber
+  "#3F5E2A", // olive
 ] as const;
 
 /** Subjects whose colour should be stable regardless of their exact title. */
 const BY_KEYWORD: Record<string, string> = {
-  economics:     "#18B87C",
-  mathematics:   "#B15BE0",
-  math:          "#B15BE0",
-  statistics:    "#00C2CB",
-  marketing:     "#F0567A",
-  psychology:    "#F79A2B",
-  strategy:      "#FF6B4A",
-  biology:       "#6C5CE7",
-  communication: "#3D8BFD",
-  organisational:"#D9B400",
-  organizational:"#D9B400",
-  business:      "#4ECDC4",
+  economics:     "#1E6F5C",
+  mathematics:   "#9A1F4B",
+  math:          "#9A1F4B",
+  statistics:    "#1F6C86",
+  marketing:     "#C2371F",
+  psychology:    "#B4671A",
+  strategy:      "#7A3B12",
+  biology:       "#4C7A1F",
+  communication: "#2C5F8A",
+  organisational:"#A8871B",
+  organizational:"#A8871B",
+  business:      "#3F5E2A",
 };
 
 function hashPick(name: string): string {
