@@ -4,21 +4,43 @@
  * Live tools call Canvas directly for things the sync does not store.
  * Nothing here writes to Canvas or to the database.
  */
-import { createClient, type Client, type InValue } from "@libsql/client";
+type InValue = string | number | boolean | null;
+type HranaValue = { type: string; value?: string | number; base64?: string };
 
-let _client: Client | null = null;
-function db(): Client {
-  if (_client) return _client;
-  const url = process.env.TURSO_DATABASE_URL;
-  const authToken = process.env.TURSO_AUTH_TOKEN;
-  if (!url || !authToken) throw new Error("Missing TURSO_DATABASE_URL / TURSO_AUTH_TOKEN");
-  _client = createClient({ url, authToken });
-  return _client;
+// Raw Turso HTTP (/v2/pipeline): @libsql/client 0.6.x polls /v1/jobs, which Turso answers with 400.
+function toHrana(v: InValue): HranaValue {
+  if (v === null) return { type: "null" };
+  if (typeof v === "boolean") return { type: "integer", value: v ? "1" : "0" };
+  if (typeof v === "number") return Number.isInteger(v) ? { type: "integer", value: String(v) } : { type: "float", value: v };
+  return { type: "text", value: v };
 }
 
-async function q(sql: string, args: InValue[] = []) {
-  const res = await db().execute({ sql, args });
-  return res.rows.map((r) => ({ ...r }));
+function fromHrana(v: HranaValue): unknown {
+  if (v.type === "null") return null;
+  if (v.type === "integer") return Number(v.value);
+  return v.value ?? v.base64 ?? null;
+}
+
+async function q(sql: string, args: InValue[] = []): Promise<Array<Record<string, unknown>>> {
+  const url = process.env.TURSO_DATABASE_URL;
+  const token = process.env.TURSO_AUTH_TOKEN;
+  if (!url || !token) throw new Error("Missing TURSO_DATABASE_URL / TURSO_AUTH_TOKEN");
+  const res = await fetch(`${url.replace(/^libsql:\/\//, "https://")}/v2/pipeline`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ requests: [{ type: "execute", stmt: { sql, args: args.map(toHrana) } }, { type: "close" }] }),
+    cache: "no-store",
+  });
+  if (res.status === 401) throw new Error("Turso rejected the auth token (401). It may be expired.");
+  if (!res.ok) throw new Error(`Turso HTTP ${res.status}`);
+  const body = (await res.json()) as {
+    results: Array<{ type: string; error?: { message: string }; response?: { result?: { cols: Array<{ name: string }>; rows: HranaValue[][] } } }>;
+  };
+  const first = body.results[0];
+  if (first.type === "error") throw new Error(`Turso: ${first.error?.message}`);
+  const result = first.response?.result;
+  if (!result) return [];
+  return result.rows.map((row) => Object.fromEntries(result.cols.map((c, i) => [c.name, fromHrana(row[i])])));
 }
 
 // ── Canvas (live, GET only) ──────────────────────────────────────────────
